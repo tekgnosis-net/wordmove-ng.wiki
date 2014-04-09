@@ -10,7 +10,7 @@ We cannot assume a single right encoding for every localized `wp-config.php` fil
 
 You should manually change your `wp-config.php` encoding from its current one to `UTF-8`.
 
-In `*nix` environment and with `wp-confing.php` encoded in `iso-8859-1` these bash commands could save your day:
+In `*nix` environment and with `wp-config.php` encoded in `iso-8859-1` these bash commands could save your day:
 
 ```
 iconv -f ISO-8859-1 -t UTF-8 wp-config.php > wp-config.utf8.php
