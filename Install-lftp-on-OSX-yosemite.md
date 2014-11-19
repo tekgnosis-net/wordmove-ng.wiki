@@ -16,3 +16,13 @@ I suggest this (tested and working)
     `brew install lftp`
 
 that's all folks!!!
+
+P.S. : sometime lftp do `Fatal error: Certificate verification: subjectAltName does not match`
+I suggest this : 
+1. go to terminal
+1. create a lift path : `mkdir ~/.lftp`
+1. create a configuration file for lftp : `nano ~/.lftp/rc`
+1. disable certificate verification writing : `set ssl:verify-certificate no`
+1. save ( ^o e ^x )
+1. exit from terminal
+
