@@ -1,6 +1,6 @@
-**Word move require lftp.**
+**wordmove require lftp.**
 
-lftp have a *lot of* dependencies and is very hard install all in mac osX yosemite
+lftp have a *lot of* dependencies and is very hard install it in mac osX yosemite
 
 In internet can find several ways to install, but many do not work in all osX installation.
 
