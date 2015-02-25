@@ -1,4 +1,4 @@
-**wordmove require lftp.**
+**wordmove require lftp.** _(In order to work over FTP connections)_
 
 lftp have a *lot of* dependencies and is very hard install it in mac osX yosemite
 
