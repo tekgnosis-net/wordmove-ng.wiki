@@ -44,5 +44,16 @@ else
 fi
 ```
 
-- Provision your vagrant with `vagrant provision`, `vagrant up --provision`, or `vagrant reload --provision`
-- Once Vagrant is up, run `vagrant ssh`. Now, navigate to your site folder ` cd /srv/www/myproject` and run your Wordmove magic. Pay special attention: all of the paths in your Movefile **must be the absolute path in Vagrant, because that's where you're running Wordmove from**. so `~/Your_OSX_Username/Desktop/VVV` isn't going to work. In the future you won't have to worry if you simply run `wordmove init` from Vagrant. I actually got rid of Wordmove on my native OS for this exact reason.
+- Provision your vagrant with `$ vagrant provision`, `$ vagrant up --provision`, or `$ vagrant reload --provision`
+- Once Vagrant is up, run `$ vagrant ssh`. Now, navigate to your site folder `$ cd /srv/www/myproject` and run your Wordmove magic. Pay special attention: all of the paths in your Movefile **must be the absolute path in Vagrant, because that's where you're running Wordmove from**. so `~/Your_OSX_Username/Desktop/VVV` isn't going to work. In the future you won't have to worry if you simply run `$ wordmove init` from Vagrant. I actually got rid of Wordmove on my native OS for this exact reason.
+
+##tl;dr
+
+To get wordmove running in vagrant:
+
+```
+$ apt-get install -y ruby-dev
+$ gem install rubygems-update
+$ update_rubygems
+$ gem install wordmove
+```
