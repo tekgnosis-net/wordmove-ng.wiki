@@ -1,0 +1,48 @@
+##Varying Vagrant Vagrants
+[VVV](https://github.com/Varying-Vagrant-Vagrants/VVV) is an open source [Vagrant](https://www.vagrantup.com/) configuration focused on WordPress development. You can easily configure VVV to be provisioned with wordmove on `vagrant provision`.
+
+To do so: 
+
+- Find the `provision` folder in your VVV root folder. 
+- Create a file called `provision-pre.sh` and fill it with:
+
+```
+# Rubygems update
+
+if [ $(gem -v|grep '^2.') ]; then
+	echo "gem installed"
+else
+	apt-get install -y ruby-dev
+	echo "ruby-dev installed"
+	echo "gem not installed"
+	gem install rubygems-update
+	update_rubygems
+fi
+
+# wordmove install
+wordmove_install="$(gem list wordmove -i)"
+if [ "$wordmove_install" = true ]; then
+  echo "wordmove installed"
+else
+  echo "wordmove not installed"
+  gem install wordmove
+
+  wordmove_path="$(gem which wordmove | sed -s 's/.rb/\/deployer\/base.rb/')"
+  if [  "$(grep yaml $wordmove_path)" ]; then
+
+
+    echo "can require yaml"
+  else
+    echo "can't require yaml"
+    echo "set require yaml"
+
+    sed -i "7i require\ \'yaml\'" $wordmove_path
+
+    echo "can require yaml"
+
+  fi
+fi
+```
+
+- Provision your vagrant with `vagrant provision`, `vagrant up --provision`, or `vagrant reload --provision`
+- Once Vagrant is up, run `vagrant ssh`. Now, navigate to your site folder ` cd /srv/www/myproject` and run your Wordmove magic. Pay special attention: all of the paths in your Movefile **must be the absolute path in Vagrant, because that's where you're running Wordmove from**. so `~/Your_OSX_Username/Desktop/VVV` isn't going to work. In the future you won't have to worry if you simply run `wordmove init` from Vagrant. I actually got rid of Wordmove on my native OS for this exact reason.
