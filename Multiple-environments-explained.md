@@ -14,7 +14,7 @@ local:
     host: "127.0.0.1"
 ```
 
-That is you local dev env and the `local` node is mandatory. Full stop.
+That is your local dev env and the `local` node is mandatory. Full stop.
 
 Other nodes on the same level will declare remotes. Here we have 2 remotes declared: `test`and `live`
 
