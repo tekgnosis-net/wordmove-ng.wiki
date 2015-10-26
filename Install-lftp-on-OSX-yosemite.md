@@ -1,30 +1,30 @@
-**wordmove require lftp.** _(In order to work over FTP connections)_
+**wordmove requirs lftp.** _(In order to work over FTP connections)_
 
-lftp have a *lot of* dependencies and is very hard install it in mac osX yosemite
+`lftp` has a *lot of* dependencies and is very hard to install in OSX Yosemite.
 
-In internet can find several ways to install, but many do not work in all osX installation.
+There are several installation guides on the Internet, but many do not work in all OSX environments.
 
-I suggest this (tested and working)
+I suggest this (tested and working):
 
-1. install Xcode from : https://developer.apple.com/xcode/downloads/
-1. go to terminal
-1. install homebrew : 
+1. Install Xcode from : https://developer.apple.com/xcode/downloads/
+1. Go to terminal
+1. Install homebrew : 
     `ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-1. apply homebrew doctor : 
+1. Apply homebrew doctor : 
     `brew doctor`
-1. install lftp : 
+1. Install lftp : 
     `brew install lftp`
 
-that's all folks!!!
+That's all folks!!!
 
-**P.S.** : sometime lftp do `Fatal error: Certificate verification: subjectAltName does not match`
+**P.S.** : sometimes, lftp installation will fail with the follwing error: `Fatal error: Certificate verification: subjectAltName does not match`
 
-I suggest this : 
+In this case, I suggest this:
 
-1. go to terminal
-1. create a lftp path : `mkdir ~/.lftp`
-1. create a configuration file for lftp : `nano ~/.lftp/rc`
-1. disable certificate verification writing : `set ssl:verify-certificate no`
-1. save ( ^o e ^x )
-1. exit from terminal
+1. Go to terminal
+1. Create a lftp path : `mkdir ~/.lftp`
+1. Create a configuration file for lftp : `nano ~/.lftp/rc`
+1. Disable certificate verification writing : `set ssl:verify-certificate no`
+1. Save ( ^o e ^x )
+1. Exit terminal
 
