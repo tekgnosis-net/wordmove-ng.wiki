@@ -1,3 +1,5 @@
+#### Installation
+
 **wordmove requires lftp.** _(In order to work over FTP connections)_
 
 `lftp` has a *lot of* dependencies and is very hard to install in OSX Yosemite.
@@ -17,7 +19,9 @@ I suggest this (tested and working):
 
 That's all folks!!!
 
-**P.S.** : sometimes, lftp installation will fail with the follwing error: `Fatal error: Certificate verification: subjectAltName does not match`
+#### Configuration and tips
+
+Sometimes, lftp installation will fail with the following error: `Fatal error: Certificate verification: subjectAltName does not match`
 
 In this case, I suggest this:
 
@@ -29,5 +33,6 @@ In this case, I suggest this:
 1. Save ( ^o e ^x )
 1. Exit terminal
 
+=========
 
-
+More `lftp` [configuration flags here.](https://gist.github.com/gaubert/822090)
