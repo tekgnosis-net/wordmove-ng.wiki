@@ -24,7 +24,10 @@ In this case, I suggest this:
 1. Go to terminal
 1. Create a lftp path : `mkdir ~/.lftp`
 1. Create a configuration file for lftp : `nano ~/.lftp/rc`
-1. Disable certificate verification writing : `set ssl:verify-certificate no`
+    1. If server's certificate is not signed by a known Certificate Authority, you can disable `lftp` check by adding `set ssl:verify-certificate no` to your `~/.lftprc` or `~/.lftp/rc`
+    2. If host name used to connect to the server does not corresponds to the host name in its certificate, you can disable `lftp` check by adding `set ssl:check-hostname no` to your `~/.lftprc` or `~/.lftp/rc`
 1. Save ( ^o e ^x )
 1. Exit terminal
+
+
 
