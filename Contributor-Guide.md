@@ -36,7 +36,7 @@ rbenv rehash
 
 You've done it!
 
-If you're on **OSX** the story is shorter:
+If you're on **OSX** the story is even shorter:
 
 ```fish
 brew update
