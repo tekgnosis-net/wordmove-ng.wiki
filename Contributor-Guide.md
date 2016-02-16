@@ -27,6 +27,7 @@ Restart your shell.
 rbenv install 2.3.0
 rbenv global 2.3.0
 gem install bundler
+rbenv rehash
 ```
 
 > Please note that `2.3.0` is the latest stable version at the time of writing. Please edit as you need.
