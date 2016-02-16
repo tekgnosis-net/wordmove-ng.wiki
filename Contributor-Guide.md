@@ -9,6 +9,8 @@ In this guide you'll find informations about:
 
 ##### Installing Ruby
 
+(_OSX to paragraph's bottom_)
+
 To install ruby, please, use [rbenv](https://github.com/rbenv/rbenv) 
 
 ```fish
@@ -33,6 +35,20 @@ rbenv rehash
 > Please note that `2.3.0` is the latest stable version at the time of writing. Please edit as you need.
 
 You've done it!
+
+If you're on **OSX** the story is shorter:
+
+```fish
+brew update
+brew install rbenv
+brew install ruby-build
+rbenv init
+rbenv install 2.3.0
+rbenv global 2.3.0
+gem install bundler
+rbenv rehash
+```
+
 
 ___
 
