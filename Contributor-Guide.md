@@ -64,7 +64,7 @@ ___
 
 ___
 
-##### Test Wormmove
+##### Test Wordmove
 
 Wordmove is a bit tested. We _require_ that pull requests does not break tests launched by the CI.
 In order to launch tests on you dev machine
