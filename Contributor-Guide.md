@@ -75,7 +75,7 @@ rake
 
 The command will launch the test suite - written with RSpec - and the rubocop linter.
 
-> At this time the CI ins't launching the linter, but it will soon, so please listen to its reproves :)
+> At the moment the CI ins't launching the linter, but it will soon, so please listen to its reproves :)
 
 In order to use the gem locally
 
