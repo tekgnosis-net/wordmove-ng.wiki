@@ -56,7 +56,9 @@ ___
 
 * Fork wordmove
 * clone your own repo
-* be sure to check-out the `master` branch
+* be sure to check-out the right branch, usually `master`
+* run `bundle install` to install gem dependencies
+* `rbenv rehash` in order to have new executables from installed gems
 * `git checkout -b my_feature_or_fix_name`
 * code, commit, push and send a pull request on GitHub
 
