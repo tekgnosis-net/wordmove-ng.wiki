@@ -45,6 +45,7 @@ brew install ruby-build
 rbenv init
 rbenv install 2.3.0
 rbenv global 2.3.0
+eval "$(rbenv init -)"  # or restart your shell afer having added this line to your ~/.(bash|zsh|fish)rc file
 gem install bundler
 rbenv rehash
 ```
