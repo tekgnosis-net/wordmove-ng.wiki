@@ -41,7 +41,6 @@ If you're on **OSX** the story is even shorter:
 ```fish
 brew update
 brew install rbenv
-brew install ruby-build
 rbenv init
 rbenv install 2.3.0
 rbenv global 2.3.0
