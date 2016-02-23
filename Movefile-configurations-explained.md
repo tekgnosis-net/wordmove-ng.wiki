@@ -56,6 +56,7 @@ define( 'WP_SITEURL', 'http://myproject.local/wp' );
 
 but it's up to you knowing how to configure your WP ;)
 
+____
 ```yaml
 local:
   wordpress_path: "/home/me/dev/site"
@@ -65,6 +66,7 @@ local:
 
 Is simply the **absolute** path of you installation. With or without heading slash should work the same.
 
+____
 ```yaml
 local:
   database:
