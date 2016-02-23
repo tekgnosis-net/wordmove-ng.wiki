@@ -85,9 +85,7 @@ The command will launch the test suite - written with RSpec - and the rubocop li
 In order to use the gem locally
 
 ```fish
-gem build wordmove.gemspec
-gem uninstall wordmove    # just in case
-gem install wordmove*.gem
+rake install
 rbenv rehash
 ```
 
