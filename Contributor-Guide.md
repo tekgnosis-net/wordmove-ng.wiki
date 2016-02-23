@@ -32,8 +32,8 @@ Restart your shell.
 > Note: `cd ~/.rbenv && src/configure && make -C src` could fail, but it wouldn't be a problem. Refer to the `rbenv`'s [installation guide](https://github.com/rbenv/rbenv#basic-github-checkout) for in depth explanations.
 
 ```fish
-rbenv install 2.3.0
-rbenv global 2.3.0
+cat .ruby-version | rbenv install
+cat .ruby-version | rbenv global
 gem install bundler
 rbenv rehash
 ```
@@ -48,8 +48,8 @@ If you're on **OSX** the story is even shorter:
 brew update
 brew install rbenv
 rbenv init 
-rbenv install 2.3.0
-rbenv global 2.3.0
+cat .ruby-version | rbenv install
+cat .ruby-version | rbenv global
 eval "$(rbenv init -)"  # or restart your shell afer having added this line to your ~/.(bash|zsh|fish)rc file
 gem install bundler
 rbenv rehash
