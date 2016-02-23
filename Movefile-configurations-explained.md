@@ -81,3 +81,104 @@ local:
 > mandatory keys are: name, user, password, host
 
 Here we point to our local database; I think it self-explaining. In exotic situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet
+
+### Per environment options: remotes
+
+As stated before you can have any number of remote configured and named as you need. Each of the remotes accepts the same set of configurations.
+
+____
+```
+production:
+  vhost:
+  wordpress_path:
+  database:
+    ...
+```
+
+These work exactly as per the `local` environment. Read the previous section, but the following exception:
+
+If you use FTP as transfer protocol, the `wordpress_path` **will be the relative path** as you'll see inside your user's FTP jail. Usually it's something like `/html` or `/htdocs`. It's up to you to know how your hosting works ;)
+
+____
+```yaml
+production:
+  exclude:
+    - ".git/"
+    - ".gitignore"
+    - ".sass-cache/"
+    - "node_modules/"
+    - "bin/"
+    - "tmp/*"
+    - "Gemfile*"
+    - "Movefile"
+    - "wp-config.php"
+    - "wp-content/*.sql"
+```
+
+> optional
+
+The list of files listed under the `exclude` key will be ignored during `push` and `pull` operations. This let you do not push some files or folders or let you do not delete files which exist on the remote only.
+In the snippet above are listed the default options.
+
+___
+```yaml
+paths:
+  wp_content: "wp-content-custom"
+  wp_config: "wp-config-custom.php"
+  uploads: "wp-content-custom/uploads"
+  plugins: "wp-content-custom/plugins"
+  mu_plugins: "wp-content-custom/plugins"
+  themes: "wp-content-custom/themes"
+  languages: "wp-content-custom/languages"
+```
+
+> optional
+
+With this option you can customize Wordpress internal paths if you put/name them in non standard ways.
+
+____
+```yaml
+production:
+  ssh:
+  # ftp:
+```
+
+> mutual and mandatory
+
+These two keys configure Wordmove with the desired protocol. We wish and recommend you use SSH over FTP. You can't have both the protocols present inside a single remote, but you can have multiple remotes with different protocols.
+
+____
+```yaml
+production:
+  ssh:
+    host: "host"
+    user: "user"
+    password: "password" # password is optional, will use public keys if available.
+    port: 22 # Port is optional
+    rsync_options: "--verbose" # Additional rsync options, optional
+    gateway: # Gateway is optional
+      host: "host"
+      user: "user"
+      password: "password" # password is optional, will use public keys if available.
+```
+
+> mandatory keys: host, user
+
+* `port` is self-explanatory
+* `password` is a deprecated option which lets you hardcode your ssh password inside the Movefile. Read [here](https://github.com/welaika/wordmove/wiki/%5Bdeprecated%5D-SSH-password-inside-Movefile) for more informations.
+* `rsync_options` lets you pass any rsync valid option to the underlying rsync (you bet). This is just a proxy/command builder, so keep in mind that options are accepted based on the rsync version installed on your machine
+* `gateway` lets you use another ssh server as a proxy to your final destination. Also here `password` is depracated.
+
+____
+```yaml
+ftp:
+  user: "user"
+  password: "password"
+  host: "host"
+  passive: true
+  scheme: "ftps" # default "ftp"
+```
+
+> mandatory keys: user, password, host
+
+The only note about these options is about `scheme`: it defaults to `ftp` and the only alternative option is `ftps`. `passive` can be `true` or `false` based on your hosting.
