@@ -7,6 +7,12 @@ In this guide you'll find informations about:
 
 ### Development
 
+#### Get Wordmove
+
+* fork wordmove
+* clone your own repo
+* be sure to check-out the right branch, usually `master`
+
 ##### Installing Ruby
 
 (_OSX to paragraph's bottom_)
@@ -41,7 +47,7 @@ If you're on **OSX** the story is even shorter:
 ```fish
 brew update
 brew install rbenv
-rbenv init
+rbenv init 
 rbenv install 2.3.0
 rbenv global 2.3.0
 eval "$(rbenv init -)"  # or restart your shell afer having added this line to your ~/.(bash|zsh|fish)rc file
@@ -52,11 +58,8 @@ rbenv rehash
 
 ___
 
-##### Get Wordmove and contribute
+##### Contribute
 
-* Fork wordmove
-* clone your own repo
-* be sure to check-out the right branch, usually `master`
 * run `bundle install` to install gem dependencies
 * `rbenv rehash` in order to have new executables from installed gems
 * `git checkout -b my_feature_or_fix_name`
