@@ -33,6 +33,15 @@ In this case, I suggest this:
 1. Save ( ^o e ^x )
 1. Exit terminal
 
+
+If you want to force unsafe connection (without TLS) add these lines to your `~/.lftp/rc` file:
+
+```
+set ftp:ssl-force false
+set ftp:ssl-protect-list false
+set ftp:ssl-allow false
+```
+
 =========
 
 More `lftp` [configuration flags here.](https://gist.github.com/gaubert/822090)
