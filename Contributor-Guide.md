@@ -102,7 +102,7 @@ So *please*, help all the community writing some crucial informations and postin
 * Wordmove version
 * Are you using system Ruby, rbenv or RVM?
 * Describe at your best the action you required to Wordmove: push/pull, ftp/ssh
-* Past your full or partial `Movefile` if you think it could be useful
+* Paste (safely) your full or partial `Movefile`
 * If you paste code or the STDOUT log/trace **format them**. If it sound as a joke I swear I'm serious: use GitHub's Markdown syntax to keep things readable if you'd like to discuss your problem with the community.
 * Label the issue if you can
 
