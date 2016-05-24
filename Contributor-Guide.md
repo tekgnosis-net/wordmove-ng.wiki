@@ -103,7 +103,7 @@ So *please*, help all the community writing some crucial informations and postin
 * Are you using system Ruby, rbenv or RVM?
 * Describe at your best the action you required to Wordmove: push/pull, ftp/ssh
 * Past your full or partial `Movefile` if you think it could be useful
-* If you paste code or the STDOUT log/trace **format them**. If it sound as a joke I swear I'm serious: use GitHub's Markdown syntax to keep things readable if you'd to discuss your problem with the community.
+* If you paste code or the STDOUT log/trace **format them**. If it sound as a joke I swear I'm serious: use GitHub's Markdown syntax to keep things readable if you'd like to discuss your problem with the community.
 * Label the issue if you can
 
 As a general advise: we tend to not support Wordmove's versions older than the latest stable. We'd appreciate your help opening an in depth report if you'd find that older version are working better for you. The _downgrade_ path is risky in the mid-term.
