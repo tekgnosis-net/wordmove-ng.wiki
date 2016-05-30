@@ -26,6 +26,7 @@ Options:
   -s, [--simulate], [--no-simulate]
   -e, [--environment=ENVIRONMENT]
   -c, [--config=CONFIG]
+      [--debug], [--no-debug]
       [--no-adapt], [--no-no-adapt]
       [--all], [--no-all]
 
@@ -49,6 +50,7 @@ Options:
   -s, [--simulate], [--no-simulate]
   -e, [--environment=ENVIRONMENT]
   -c, [--config=CONFIG]
+      [--debug], [--no-debug]
       [--no-adapt], [--no-no-adapt]
       [--all], [--no-all]
 
@@ -97,3 +99,9 @@ _add description_
 
 ###### [--all]
 Consider all the folders and the DB (do a full copy)
+
+###### [--debug]
+When you use `--debug` with `pull` or `push` command with FTP,
+wordmove will not delete the output file and will print the path of it.
+In this way you can open it and inspect is there was any error with the
+PHP libraries we use to import/export the database via FTP
