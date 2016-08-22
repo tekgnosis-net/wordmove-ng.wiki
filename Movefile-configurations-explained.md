@@ -76,11 +76,18 @@ local:
     host: "localhost"
     port: "3306"
     charset: "utf8"
+    mysqldump_options: "--max_allowed_packet=50MB" # Only available if using SSH
+
 ```
 
 > mandatory keys are: name, user, password, host
 
-Here we point to our local database; I think it self-explaining. In exotic situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet
+Here we point to our local database; I think it self-explaining. In exotic situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet.
+In the end you can pass as a string any `mysqldump` accepted options inside the `mysqldump_options` key, e.g.:
+
+```
+mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplugin_submits --ignore-table=dbname.wp_cf7dbplugin_st"
+```
 
 ### Per environment options: remotes
 
