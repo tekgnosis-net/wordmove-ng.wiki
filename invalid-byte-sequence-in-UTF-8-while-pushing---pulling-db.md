@@ -6,10 +6,17 @@ However `mysqldump` [uses only UTF-8 as default character set](https://dev.mysql
 
 When `wordmove` tries to open this dump file, it raises `invalid byte sequence in UTF-8`. `wordmove` cannot guess what's your dump encoding and, anyway, __it will never try to convert your data in UTF-8 automatically: doing that will delete all UTF-8 invalid characters__.
 
-# What should I do?
 
-You should use UTF-8 for all of your `varchar`/`text` database columns, taking care of invalid characters (if any). Please, [search on stackoverflow](http://stackoverflow.com/search?q=mysql+convert+utf8). You are not alone :)
+# Solution
+1) Modified/created a '.profile' 
 
-# I have a better idea
+``nano ~/.profile``
 
-If you think this problem could be managed automagically in `wordmove` without losing data, please submit a PR!
+2) added these two lines to .profile:
+
+
+``export LC_ALL=en_US.UTF-8``
+
+``export LANG=en_US.UTF-8``
+
+
