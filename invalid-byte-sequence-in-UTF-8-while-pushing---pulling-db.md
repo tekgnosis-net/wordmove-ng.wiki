@@ -41,7 +41,6 @@ When `wordmove` tries to open this dump file, it raises `invalid byte sequence i
 
 ``export LANG=en_US.UTF-8``
 
-3) execute command
+3) source your ~/.profile
 
 ``source ~/.profile``
-
