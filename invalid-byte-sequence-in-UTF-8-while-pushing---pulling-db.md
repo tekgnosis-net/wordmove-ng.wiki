@@ -32,6 +32,7 @@ When `wordmove` tries to open this dump file, it raises `invalid byte sequence i
 # Solution
 1) Modified/created a '.profile' 
 
+Back in your vagrant root folder (after vagrant ssh):
 ``nano ~/.profile``
 
 2) added these two lines to .profile:
