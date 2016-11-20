@@ -17,6 +17,9 @@ I suggest this (tested and working):
 1. Install lftp : 
     `brew install lftp`
 
+If brew does not find the lftp formula, use
+    `brew install homebrew/boneyard/lftp` instead
+
 That's all folks!!!
 
 #### Configuration and tips
