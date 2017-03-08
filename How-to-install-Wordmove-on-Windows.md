@@ -1,13 +1,13 @@
 # Ruby Gem
 1. Download the "RubyInstaller" from http://rubyinstaller.org/downloads/. When installing Ruby makes sure to select the option "Add ruby executables to your PATH"
 
-2. Download the "Development Kit" from http://rubyinstaller.org/downloads/. Extract to a folder, e.g. "C:\RubyDevKit"
+2. For RubyGems download the "Development Kit" from http://rubyinstaller.org/downloads/. Extract to a folder, e.g. "C:\RubyDevKit"
 
 3. Open a (new) Command Prompt, go to "C:\RubyDevKit" and run
 > ruby dk.rb init <br>
 > ruby dk.rb install
 
-4. Install Wordmove from the Command Prompt
+4. Install Wordmove with RubyGem from the Command Prompt
 > gem install wordmove
 
 # Wordmove
