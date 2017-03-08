@@ -7,7 +7,7 @@
 > ruby dk.rb init <br>
 > ruby dk.rb install
 
-4. Install Wordmove with RubyGem from the Command Prompt
+4. Install Wordmove with RubyGems from the Command Prompt
 > gem install wordmove
 
 # Wordmove
