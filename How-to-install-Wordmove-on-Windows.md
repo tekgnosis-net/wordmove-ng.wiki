@@ -20,3 +20,9 @@
 
 4. Push your changes to the website
 > wordmove push -e development --all
+
+# Rsync
+To use SSH with Wordmove you need rsync. This is not installed on Windows. Attempts to use rsync from Cygwin and Chocolatey have been unsuccessful.
+
+# FTP
+Wordmove needs lftp. I have not tried to install this on Windows.
