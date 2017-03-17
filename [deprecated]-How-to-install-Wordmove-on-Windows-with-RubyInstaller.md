@@ -1,3 +1,6 @@
+For Windows 10 use this guide https://github.com/welaika/wordmove/wiki/How-to-install-Wordmove-on-Windows-10-with-Bash
+
+
 # Ruby Gem
 1. Download the "RubyInstaller" from http://rubyinstaller.org/downloads/. When installing Ruby makes sure to select the option "Add ruby executables to your PATH"
 
