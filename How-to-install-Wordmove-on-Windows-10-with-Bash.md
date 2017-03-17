@@ -29,7 +29,7 @@ Go to the admin panel of your host, e.g. https://www.siteground.com, and add thi
 
 # Movefile
 For the movefile you need to consider the following two things  
-- The path has to be the Linux path: replace "C:\" with "/mnt/c/" and replace all backslashes with a forward slash "/"
+- The path has to be the Linux path: replace "C:\\" with "/mnt/c/" and replace all backslashes with a forward slash "/"
 - To connect to MySQL the host should be "127.0.0.1" instead of "localhost"
 
 local:  
