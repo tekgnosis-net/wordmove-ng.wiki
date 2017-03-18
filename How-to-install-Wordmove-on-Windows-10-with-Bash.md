@@ -36,6 +36,10 @@ local:
 wordpress_path: "/mnt/c/PATH_TO_WORDPRESS/"  
 host: "127.0.0.1"  
 
+On Windows all file and folder permissions are 777. To set the correct permissions (755 for folders and 644 for files) on the server use:  
+ssh:  
+rsync_options: "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"
+
 # Use Wordmove
 Now you can use wordmove from  "Bash on Ubuntu on Windows"  
 > cd /mnt/c/PATH_TO_WORDPRESS/  
