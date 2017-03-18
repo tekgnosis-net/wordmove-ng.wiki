@@ -32,13 +32,17 @@ For the movefile you need to consider the following two things
 - The path has to be the Linux path: replace "C:\\" with "/mnt/c/" and replace all backslashes with a forward slash "/"
 - To connect to MySQL the host should be "127.0.0.1" instead of "localhost"
 
+```
 local:  
-wordpress_path: "/mnt/c/PATH_TO_WORDPRESS/"  
-host: "127.0.0.1"  
+  wordpress_path: "/mnt/c/PATH_TO_WORDPRESS/"  
+  host: "127.0.0.1"  
+```
 
-On Windows all file and folder permissions are 777. To set the correct permissions (755 for folders and 644 for files) on the server use:  
+On Windows all file and folder permissions are 777. To set the correct permissions (755 for folders and 644 for files) on the server use:
+```  
 ssh:  
-rsync_options: "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"
+  rsync_options: "--chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r"
+```
 
 # Use Wordmove
 Now you can use wordmove from  "Bash on Ubuntu on Windows"  
