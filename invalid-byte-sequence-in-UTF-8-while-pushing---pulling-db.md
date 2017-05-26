@@ -5,7 +5,20 @@ As you know, each `varchar`/`text` database column has a [charset](https://dev.m
 However `mysqldump` [uses only UTF-8 as default character set](https://dev.mysql.com/doc/refman/5.0/en/mysqldump.html) when dumping your database. Because of this your dump file could have invalid UTF-8 chars.
 
 When `wordmove` tries to open this dump file, it raises `invalid byte sequence in UTF-8`. `wordmove` cannot guess what's your dump encoding and, anyway, __it will never try to convert your data in UTF-8 automatically: doing that will delete all UTF-8 invalid characters__.
-#Error Message:
+
+# What should I do?
+ 
+You should use UTF-8 for all of your `varchar`/`text` database columns, taking care of invalid characters (if any). Please, [search on stackoverflow](http://stackoverflow.com/search?q=mysql+convert+utf8). You are not alone :)
+
+We had scenarios were the problem was inside specific 3rd party tables created by plugins; if it fits your needs, you can ignore those tables while dumping (refer to the wiki for more documentation about how to do that).
+ 
+# I have a better idea
+ 
+If you think this problem could be managed automagically in `wordmove` without losing data, please submit a PR!
+
+# Example error message
+
+```
     /usr/local/rvm/gems/ruby-2.3.0/gems/wordmove-2.0.0/lib/wordmove/sql_adapter.rb:44:in `gsub!': invalid byte sequence in US-ASCII (ArgumentError)
 	from /usr/local/rvm/gems/ruby-2.3.0/gems/wordmove-2.0.0/lib/wordmove/sql_adapter.rb:44:in `serialized_replace!'
 	from /usr/local/rvm/gems/ruby-2.3.0/gems/wordmove-2.0.0/lib/wordmove/sql_adapter.rb:36:in `replace_field!'
@@ -27,20 +40,21 @@ When `wordmove` tries to open this dump file, it raises `invalid byte sequence i
 	from /usr/local/rvm/gems/ruby-2.3.0/bin/wordmove:23:in `<main>'
 	from /usr/local/rvm/gems/ruby-2.3.0/bin/ruby_executable_hooks:15:in `eval'
 	from /usr/local/rvm/gems/ruby-2.3.0/bin/ruby_executable_hooks:15:in `<main>' 
+```
 
+# Solutions / suggestions from the comunity
+## Add your own here :)
 
-# Solution
-1) Modified/created a '.profile' 
+### @anhdq1801
 
-``nano ~/.profile``
-
+1) Modified/created a `~/.profile' 
 2) added these two lines to .profile:
 
+```bash
+export LC_ALL=en_US.UTF-8
+export LANG=en_US.UTF-8
+```
 
-``export LC_ALL=en_US.UTF-8``
+3) source your `~/.profile`
 
-``export LANG=en_US.UTF-8``
-
-3) source your ~/.profile
-
-``source ~/.profile``
+`source ~/.profile`
