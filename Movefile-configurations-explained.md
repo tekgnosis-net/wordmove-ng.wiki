@@ -10,15 +10,19 @@ If this is clear, let's go.
 ### First level keys: the environments
 
 ```yaml
+global:
+  ...
 local:
   ...
 production:
   ...
 ```
 
-These are the default first level keys and denotes your environments. `local` is mandatory. `production` is a convention for naming the remote env, but you can rename it as you like:
+These are the default first level keys and denotes your environments. `global ` ad `local` are **mandatory**. `global` is not really an environment, but is the place where we put options which change global behaviours. `production` is a convention for naming the remote env, but you can rename it as you like:
 
 ```yaml
+global:
+  ...
 local:
   ...
 mycoolremotehost:
@@ -28,6 +32,8 @@ mycoolremotehost:
 You can add as many new environments as you need:
 
 ```yaml
+global:
+  ...
 local:
   ...
 test:
@@ -37,6 +43,23 @@ production:
 ```
 
 More about environments can be found in the wiki article [Multiple environments explained](https://github.com/welaika/wordmove/wiki/Multiple-environments-explained)
+
+### Per environment options: global
+
+```yaml
+global:
+	sql_adapter: "default"
+```
+
+> mandatory
+>
+> @since 2.1.0
+
+`sql_adapter` introduces support to wp-cli's `search-replace` command as DB adapter. In order to enable wp-cli as adapter you must have wp-cli correctly installed (thus in your $PATH) and change the value to `"wpcli"`.
+
+Please note: **this is considered experimental**. No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` option.
+
+You'll see the exact executed command in STDOUT
 
 ### Per environment options: local
 
@@ -52,12 +75,12 @@ local:
 ```php
 define( 'WP_HOME', 'http://myproject.local' );
 define( 'WP_SITEURL', 'http://myproject.local/wp' );
-````
+​````
 
 but it's up to you knowing how to configure your WP ;)
 
 ____
-```yaml
+​```yaml
 local:
   wordpress_path: "/home/me/dev/site"
 ```
@@ -77,7 +100,6 @@ local:
     port: "3306"
     charset: "utf8"
     mysqldump_options: "--max_allowed_packet=50MB" # Only available if using SSH
-
 ```
 
 > mandatory keys are: name, user, password, host
