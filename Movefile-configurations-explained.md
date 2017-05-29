@@ -48,7 +48,7 @@ More about environments can be found in the wiki article [Multiple environments 
 
 ```yaml
 global:
-	sql_adapter: "default"
+  sql_adapter: "default"
 ```
 
 > mandatory
