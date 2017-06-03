@@ -75,7 +75,7 @@ local:
 ```php
 define( 'WP_HOME', 'http://myproject.local' );
 define( 'WP_SITEURL', 'http://myproject.local/wp' );
-​```
+```
 
 but it's up to you knowing how to configure your WP ;)
 
