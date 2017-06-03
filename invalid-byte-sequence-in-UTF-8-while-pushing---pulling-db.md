@@ -7,10 +7,18 @@ However `mysqldump` [uses only UTF-8 as default character set](https://dev.mysql
 When `wordmove` tries to open this dump file, it raises `invalid byte sequence in UTF-8`. `wordmove` cannot guess what's your dump encoding and, anyway, __it will never try to convert your data in UTF-8 automatically: doing that will delete all UTF-8 invalid characters__.
 
 # What should I do?
+
+## Using SqlAdapter::Default
  
 You should use UTF-8 for all of your `varchar`/`text` database columns, taking care of invalid characters (if any). Please, [search on stackoverflow](http://stackoverflow.com/search?q=mysql+convert+utf8). You are not alone :)
 
 We had scenarios were the problem was inside specific 3rd party tables created by plugins; if it fits your needs, you can ignore those tables while dumping (refer to the wiki for more documentation about how to do that).
+
+## Use SqlAdapter::Wpcli (experimental)
+
+You can try the new SqlAdapter introduced since version 2.1.0. [Here are docs](https://github.com/welaika/wordmove/wiki/Movefile-configurations-explained#per-environment-options-global)
+
+Since it is experimental do not try this directly on a production system, or anyway get ready to use the backups stored automatically in `wp-content` folder, report an issue and do not blame us too much :P
  
 # I have a better idea
  
