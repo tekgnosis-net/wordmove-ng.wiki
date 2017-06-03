@@ -81,7 +81,7 @@ but it's up to you knowing how to configure your WP ;)
 
 ____
 
-​```yaml
+```yaml
 local:
   wordpress_path: "/home/me/dev/site"
 ```
