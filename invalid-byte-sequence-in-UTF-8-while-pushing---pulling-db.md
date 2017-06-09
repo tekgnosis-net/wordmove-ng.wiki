@@ -66,3 +66,18 @@ export LANG=en_US.UTF-8
 3) source your `~/.profile`
 
 `source ~/.profile`
+
+
+### @byron222
+
+i add
+
+```
+sql_content.encode!('UTF-16', 'UTF-8', :invalid => :replace, :replace => '')
+sql_content.encode!('UTF-8', 'UTF-16')
+sql_content.force_encoding("UTF-8")
+```
+
+to this File,above the line 45
+
+/root/.rbenv/versions/2.4.1/lib/ruby/gems/2.4.0/gems/wordmove-2.1.2/lib/wordmove/sql_adapter/default.rb 
