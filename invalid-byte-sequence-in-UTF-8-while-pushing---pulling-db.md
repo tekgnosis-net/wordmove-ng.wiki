@@ -70,7 +70,7 @@ export LANG=en_US.UTF-8
 
 ### @byron222
 
-i add
+Add
 
 ```
 sql_content.encode!('UTF-16', 'UTF-8', :invalid => :replace, :replace => '')
