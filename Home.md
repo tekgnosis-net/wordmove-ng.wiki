@@ -1,7 +1,12 @@
 Welcome to the wordmove wiki!
 
+# Main topics
+
+* [[Movefile configurations explained]]
+* [[Multiple environments explained]]
+
 # Knowledge Base
 
-Please, refer to the "Pages" box nearby.
+Please, search into the "Pages" sidebar on the right.
 
 # [[Contributor Guide]]
