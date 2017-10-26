@@ -105,8 +105,8 @@ local:
 
 > mandatory keys are: name, user, password, host
 
-Here we point to our local database; I think it self-explaining. In exotic situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet.
-In the end you can pass as a string any `mysqldump` accepted options inside the `mysqldump_options` key, e.g.:
+Here we point to our local database; I think it self-explaining. In other situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet.
+Lastly, you can pass as a string any `mysqldump` accepted option inside the `mysqldump_options` key, e.g.:
 
 ```
 mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplugin_submits --ignore-table=dbname.wp_cf7dbplugin_st"
@@ -125,10 +125,11 @@ production:
     ...
 ```
 
-These work exactly as per the `local` environment. Read the previous section, but the following exception:
+These work exactly as per the `local` environment. Read the previous section, but the following exceptions:
 
-If you use FTP as transfer protocol, the `wordpress_path` **will be the relative path** as you'll see inside your user's FTP jail. Usually it's something like `/html` or `/htdocs`. It's up to you to know how your hosting works ;)
+1. If you use FTP as transfer protocol, the `wordpress_path` **will be the relative path** as you'll see inside your user's FTP jail. Usually it's something like `/html` or `/htdocs`. It's up to you to know how your hosting works ;)
 
+2. A note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and from there inside it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective ;) We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
 ____
 ```yaml
 production:
