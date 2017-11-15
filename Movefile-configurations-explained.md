@@ -213,3 +213,46 @@ ftp:
 > mandatory keys: user, password, host
 
 The only note about these options is about `scheme`: it defaults to `ftp` and the only alternative option is `ftps`. `passive` can be `true` or `false` based on your hosting.
+
+### YAML tips
+
+Since Wordmove 2.1.15, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
+
+```yaml
+default: &default
+  vhost: "http://example.com"
+  wordpress_path: "/var/www/your_site"
+  paths: &paths # Name another 
+    wp_content: "../app"
+    plugins: "../app/plugins"
+    mu_plugins: "../app/mu-plugins"
+    uploads: "../app/uploads"
+    languages: "../app/languages"
+    themes: "../app/themes"
+  database: &db
+    host: localhost
+    user: username
+    password: password
+    name: database
+  ssh: &ssh
+    host: server
+    user: foo
+
+staging:
+  <<: *default
+  vhost: http://staging.foo.com
+  database:
+    <<: *db
+    name: db_staging
+  ssh:
+    <<: *ssh
+    user: foobar
+
+production:
+  <<: *default
+  vhost: http://www.foo.com
+  database:
+    <<: *db
+    user: bar
+    name: db_production
+```
