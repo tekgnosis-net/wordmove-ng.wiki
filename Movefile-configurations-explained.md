@@ -219,33 +219,33 @@ The only note about these options is about `scheme`: it defaults to `ftp` and th
 Since Wordmove 2.1.5, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
 ```yaml
-default: &default
+default: &default # Default environment anchor for future reference
   vhost: "http://example.com"
   wordpress_path: "/var/www/your_site"
-  paths: &paths # Name another 
+  paths: &paths # Paths anchor
     wp_content: "../app"
     plugins: "../app/plugins"
     mu_plugins: "../app/mu-plugins"
     uploads: "../app/uploads"
     languages: "../app/languages"
     themes: "../app/themes"
-  database: &db
+  database: &db # Database anchor
     host: localhost
     user: username
     password: password
     name: database
-  ssh: &ssh
+  ssh: &ssh # SSH anchor
     host: server
     user: foo
 
 staging:
-  <<: *default
+  <<: *default # Reference to the default environment hash, will be merged with sub keys
   vhost: http://staging.foo.com
   database:
-    <<: *db
+    <<: *db # Reference the database hash
     name: db_staging
   ssh:
-    <<: *ssh
+    <<: *ssh # Reference the ssh hash
     user: foobar
 
 production:
