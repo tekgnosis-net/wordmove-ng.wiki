@@ -2,7 +2,7 @@ Welcome to the wordmove wiki!
 
 # Main topics
 
-* [[Movefile configurations explained]]
+* [[movefile.yml configurations explained]]
 * [[Multiple environments explained]]
 
 # Knowledge Base
