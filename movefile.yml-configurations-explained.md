@@ -1,4 +1,4 @@
-First of all: **movefile.yaml** is a YAML file. If you really have no idea take a look at [this cookbook](http://yaml.org/YAML_for_ruby.html). It is abused in the ruby world, but YAML is used as well in the PHP frameworks world.
+First of all: **movefile.yml** is a YAML file. If you really have no idea take a look at [this cookbook](http://yaml.org/YAML_for_ruby.html). It is abused in the ruby world, but YAML is used as well in the PHP frameworks world.
 
 Just one recommendation before the rude doc
 
@@ -7,8 +7,8 @@ Just one recommendation before the rude doc
 
 Wordmove's configuration file naming is valid in different flavours:
 
-* `movefile.yaml` (default)
-* `movefile.yml`
+* `movefile.yml` (default)
+* `movefile.yaml`
 * `movefile` (backward compatibility)
 * `Movefile` (backward compatibility [ref](https://github.com/welaika/wordmove/issues/46))
 
@@ -206,7 +206,7 @@ production:
 > mandatory keys: host, user
 
 * `port` is self-explanatory
-* `password` is a deprecated option which lets you hardcode your ssh password inside the `movefile.yaml`. Read [here](https://github.com/welaika/wordmove/wiki/%5Bdeprecated%5D-SSH-password-inside-Movefile) for more informations.
+* `password` is a deprecated option which lets you hardcode your ssh password inside the `movefile.yml`. Read [here](https://github.com/welaika/wordmove/wiki/%5Bdeprecated%5D-SSH-password-inside-Movefile) for more informations.
 * `rsync_options` lets you pass any rsync valid option to the underlying rsync (you bet). This is just a proxy/command builder, so keep in mind that options are accepted based on the rsync version installed on your machine
 * `gateway` lets you use another ssh server as a proxy to your final destination. Also here `password` is depracated.
 
