@@ -226,7 +226,7 @@ The only note about these options is about `scheme`: it defaults to `ftp` and th
 
 ### YAML tips
 
-Since Wordmove 2.1.5, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
+Since Wordmove 2.2.0, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
 ```yaml
 default: &default # Default environment anchor for future reference
