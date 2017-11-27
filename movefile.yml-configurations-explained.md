@@ -224,7 +224,9 @@ ftp:
 
 The only note about these options is about `scheme`: it defaults to `ftp` and the only alternative option is `ftps`. `passive` can be `true` or `false` based on your hosting.
 
-### YAML tips
+## YAML tips
+
+### Aliases
 
 Since Wordmove 2.2.0, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
@@ -266,3 +268,42 @@ production:
     user: bar
     name: db_production
 ```
+
+### Code interpolation
+
+`movefile.yml` is a YAML file, but it is parsed as an ERB template before being cruched and transformed into an object. This means that you can add dynamic and programmatic behaviours to your config. The language beneath is Ruby, but there are some scenarios where Ruby could be transparent or very easy to use at least.
+
+I'm leaving as example one of the conventions we use in weLaika, in order to easily move a project between different developers.
+
+Everyone in our team has an export in his own shell config:
+
+```fish
+set --export --global WORDPRESS_WORKS_PATH "$HOME/dev" # Wordmove automagic dev path
+```
+
+This is in `fish`, but in `bash` should be something similar to
+
+```bash
+export WORDPRESS_WORKS_PATH="$HOME/dev"
+```
+
+if I still remember 😉 
+
+Now take a look to our `movefile.yml`:
+
+```yml
+global:
+  sql_adapter: "wpcli"
+
+local:
+  vhost: "http://localhost:8080"
+  wordpress_path: "<%= ENV['WORDPRESS_WORKS_PATH'] %>/project_name"
+```
+
+Guess what? My `wordpress_path` will end to be "/Users/fuzzy/dev/project_name".
+
+`<% %>` are ERB's opening and closing tags.
+`<%=` opens a printing tag, so the output will be `echo`ed into the file.
+`ENV` is a Ruby Class which acts like a hash-like accessor for environment variables, just like it was an Array.
+
+Easy and convenient, isn't it? Read more about ERB [here](https://puppet.com/docs/puppet/5.3/lang_template_erb.html) and more about `ENV` [here](http://ruby-doc.org/core-2.4.2/ENV.html)
