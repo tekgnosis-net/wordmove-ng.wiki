@@ -4,7 +4,7 @@
 To do so: 
 
 - Find the `provision` folder in your VVV root folder. 
-- Create a file called `provision-pre.sh` and fill it with:
+- Add the following to your `vvv-init.sh` file, or if you do no have one yet, create a file called `vvv-init.sh` and fill it with:
 
 ```
 # Rubygems update
