@@ -1,4 +1,4 @@
-##Varying Vagrant Vagrants
+## Varying Vagrant Vagrants
 [VVV](https://github.com/Varying-Vagrant-Vagrants/VVV) is an open source [Vagrant](https://www.vagrantup.com/) configuration focused on WordPress development. You can easily configure VVV to be provisioned with wordmove on `vagrant provision`.
 
 To do so: 
@@ -47,7 +47,7 @@ fi
 - Provision your vagrant with `$ vagrant provision`, `$ vagrant up --provision`, or `$ vagrant reload --provision`
 - Once Vagrant is up, run `$ vagrant ssh`. Now, navigate to your site folder `$ cd /srv/www/myproject` and run your Wordmove magic. Pay special attention: all of the paths in your Movefile **must be the absolute path in Vagrant, because that's where you're running Wordmove from**. so `~/Your_OSX_Username/Desktop/VVV` isn't going to work. In the future you won't have to worry if you simply run `$ wordmove init` from Vagrant. I actually got rid of Wordmove on my native OS for this exact reason.
 
-##tl;dr
+## tl;dr
 
 To get wordmove running in vagrant:
 
