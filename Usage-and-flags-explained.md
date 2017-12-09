@@ -2,12 +2,27 @@ These are the CLI's integrated help. Go to bottom of page to read flags explanat
 
 ```
 > wordmove help
-Tasks:
-  wordmove help [TASK]  # Describe available tasks or one specific task
-  wordmove init         # Generates a brand new Movefile
-  wordmove pull         # Pulls WP data from remote host to the local machine
-  wordmove push         # Pushes WP data from local machine to remote host
+Commands:
+  wordmove --version, -v   # Print the version
+  wordmove doctor          # Do some local configuration and environment checks
+  wordmove help [TASK]     # Describe available tasks or one specific task
+  wordmove init            # Generates a brand new Movefile
+  wordmove pull            # Pulls WP data from remote host to the local machine
+  wordmove push            # Pushes WP data from local machine to remote host
 ```
+```
+> wordmove help doctor                                                                                                                                                       
+Usage:
+  wordmove doctor
+
+Do some configuration and environment checks
+```
+
+The `doctor` will check peer dependencies in your local environment, including connection to the local database using credentials from `movefile.yml`.
+
+The most important task it execute is a formal validation of your `movefile.yml` using schemas defined [here](https://github.com/welaika/wordmove/tree/master/lib/wordmove/assets). We will keep a close eye on schemas definition, in order to be sure they cover all the expected use cases.
+
+This command is useful to debug environmental problems and it should always be used before opening an issue. If the `doctor` reports you an error, be sure to report it in your issue too.
 
 ```
 ⟩ wordmove help push
@@ -57,7 +72,7 @@ Options:
 Pulls WP data from remote host to the local machine
 ```
 
-#### Flags explanation
+#### Push/Pull flags explanation
 Flags gives you the control on which folders/components will be pushed/pulled
 
 ###### -w, [--wordpress]
