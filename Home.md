@@ -4,6 +4,7 @@ Welcome to the wordmove wiki!
 
 * [[movefile.yml configurations explained]]
 * [[Multiple environments explained]]
+* [[Usage and flags explained]]
 
 # Knowledge Base
 
