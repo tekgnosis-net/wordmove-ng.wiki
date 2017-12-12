@@ -17,7 +17,7 @@ Run the following commands in Bash:
 > sudo apt-get update  
 > sudo apt-get install ruby2.3  
 > sudo apt-get install build-essential  
-> gem install wordmove  
+> sudo gem install wordmove  
 
 # Install SSH
 Run the following command in Bash:
