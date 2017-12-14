@@ -72,50 +72,50 @@ Options:
 Pulls WP data from remote host to the local machine
 ```
 
-#### Push/Pull flags explanation
+### Push/Pull flags explanation
 Flags gives you the control on which folders/components will be pushed/pulled
 
-###### -w, [--wordpress]
+##### -w, [--wordpress]
 Consider the Wordpress core. Ignore `wp-content` folder
 
-###### -u, [--uploads]
+##### -u, [--uploads]
 Consider `wp-content/upload`
 
-###### -t, [--themes]
+##### -t, [--themes]
 Consider `wp-content/themes`
 
-###### -p, [--plugins]
+##### -p, [--plugins]
 Consider `wp-content/plugins`
 
-###### -m, [--mu-plugins]
+##### -m, [--mu-plugins]
 Consider `wp-content/mu-plugins`
 
-###### -l, [--languages]
+##### -l, [--languages]
 Consider `wp-content/languages`
 
-###### -d, [--db]
+##### -d, [--db]
 Consider the database
 
-###### -v, [--verbose]
+##### -v, [--verbose]
 Print more info on screen
 
-###### -s, [--simulate]
+##### -s, [--simulate]
 Do not execute transfers
 
-###### -e, [--environment=ENVIRONMENT]
+##### -e, [--environment=ENVIRONMENT]
 Set the remote environment when multiple are defined inside the `Movefile`
 E.g.: `wordmove push -e production -d`
 
-###### -c, [--config=CONFIG]
+##### -c, [--config=CONFIG]
 _add description_
 
-###### [--no-adapt]
+##### [--no-adapt]
 _add description_
 
-###### [--all]
+##### [--all]
 Consider all the folders and the DB (do a full copy)
 
-###### [--no-*]
+##### [--no-*]
 Negation flags negate the operation on a specific component fo the CMS. They are used in combination with `--all` flag in order to operate on all components, but the negated ones.
 You can use multiple negation flags in a single command.
 
@@ -133,7 +133,7 @@ wordmove push --all --no-db --no-wordpress -e production
 
 Will mirror all your site, but the database and `wp-content/plugins` and so on.
 
-###### [--debug]
+##### [--debug]
 When you use `--debug` with `pull` or `push` command with FTP,
 wordmove will not delete the output file and will print the path of it.
 In this way you can open it and inspect is there was any error with the
