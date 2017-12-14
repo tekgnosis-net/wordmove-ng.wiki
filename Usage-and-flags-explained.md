@@ -115,6 +115,24 @@ _add description_
 ###### [--all]
 Consider all the folders and the DB (do a full copy)
 
+###### [--no-*]
+Negation flags negate the operation on a specific component fo the CMS. They are used in combination with `--all` flag in order to operate on all components, but the negated ones.
+You can use multiple negation flags in a single command.
+
+E.g.:
+
+```
+wordmove push --all --no-db -e production
+```
+
+Will mirror all your site, but will not push the database.
+
+```
+wordmove push --all --no-db --no-wordpress -e production
+```
+
+Will mirror all your site, but the database and `wp-content/plugins` and so on.
+
 ###### [--debug]
 When you use `--debug` with `pull` or `push` command with FTP,
 wordmove will not delete the output file and will print the path of it.
