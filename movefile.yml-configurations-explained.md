@@ -105,7 +105,7 @@ local:
     user: "root"
     password: "toor"
     host: "localhost"
-    port: "3306"
+    port: 3306
     charset: "utf8"
     mysqldump_options: "--max_allowed_packet=50MB" # Only available if using SSH
 ```
