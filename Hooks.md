@@ -34,6 +34,16 @@ Commands **must be quoted**. Prefer single quote, since double quotes are often 
 
 Hooks are under the vigilance of the `doctor` command, so you can `wordmove doctor` to check their formal validation.
 
+### Execution path
+
+Remote hooks will be run in the $HOME directory of your user. If your home is not your site's document root and if you want to run, e.g. a `wp` command, you will have to `cd` by yourself:
+
+    - 'cd /var/www/htdocs/mysite && wp plugin list'
+
+Local hooks will be run from the directory where `wordmove` was invoked.
+
+We are thinking about implementing an "auto-cd-to" option, but we have not a bright opinion yet. 
+
 ## Why hooks, by examples
 
 Feel free to populate this section with yours.
@@ -50,6 +60,8 @@ hooks:
         - 'wp rewrite flush' # you know that :)
         - 'wp option set blog_public 0' # hide WP from search engine on staging
         - 'bash ./scripts/slack_notify.sh' # notify colleagues/customers on Slack/Ryver chat
+        - 'find . -type f -exec chmod 664 {}+' # fix permissions and blame your hosting provider
+        - 'find . -type d -exec chmod 755 {}+' # N.B.: blaming is not yet supported by Wordmove
 ```
 
 ## Credits
