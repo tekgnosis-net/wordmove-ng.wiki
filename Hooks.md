@@ -33,3 +33,25 @@ Each hook want a sequence - which is the YAML representation of and array - of c
 Commands **must be quoted**. Prefer single quote, since double quotes are often used inside the command self. If you won't quote commands, they will easily break our toy :)
 
 Hooks are under the vigilance of the `doctor` command, so you can `wordmove doctor` to check their formal validation.
+
+## Why hooks, by examples
+
+Feel free to populate this section with yours.
+
+```yml
+hooks:
+  push:
+    before:
+      local:
+        - 'npx webpack' # run webpack to build frontend
+        - 'rm -rf ./tmp/*' # blank local temp directory
+    after:
+      remote:
+        - 'wp rewrite flush' # you know that :)
+        - 'wp option set blog_public 0' # hide WP from search engine on staging
+        - 'bash ./scripts/slack_notify.sh' # notify colleagues/customers on Slack/Ryver chat
+```
+
+## Credits
+
+All started a long time ago in the feature request [#143](https://github.com/welaika/wordmove/issues/142), opened by @joeguilmette :) Open source not always follows our expectations or timing needs, but participating and make proposals is always inspirational. Thank you Joe!
