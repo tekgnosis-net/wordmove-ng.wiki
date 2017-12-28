@@ -11,7 +11,7 @@ Commands:
   wordmove push            # Pushes WP data from local machine to remote host
 ```
 ```
-> wordmove help doctor                                                                                                                                                       
+> wordmove help doctor
 Usage:
   wordmove doctor
 
