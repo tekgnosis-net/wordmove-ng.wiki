@@ -28,7 +28,7 @@ Wordmove has 8 hooks which will be called if populated with commands. This is ho
 
 Hooks are optional. You can remove the entire `hooks` key from `movefile.yml` or you can configure just the hooks you need, erasing the others.
 
-Each hook want a sequence - which is the YAML representation of and array - of commands.
+Each hook want a sequence - which is the YAML representation of an Array - of commands.
 
 Commands **must be quoted**. Prefer single quote, since double quotes are often used inside the command self. If you won't quote commands, they will easily break our toy :)
 
