@@ -97,10 +97,7 @@ local:
   wordpress_path: "<%= ENV['WORDPRESS_WORKS_PATH'] %>/sshwordmove" # use an absolute path here
 
   database:
-    name: "sshwordmove"
-    user: "root"
-    password: ""
-    host: "localhost"
+    [...]
 
 production:
   vhost: "http://sshwordmove.welaika.com"
