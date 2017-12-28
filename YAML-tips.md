@@ -84,11 +84,9 @@ Easy and convenient, isn't it? Read more about ERB [here](https://puppet.com/doc
 
 ### Using local variables with interpolations
 
-You can declare and assign values to arbitrary variables anywhere. In the following example we declare the `prod_wp_path` at the very beginning of `movefile.yml` in order to use it both in `production.wordpress_path` and `hooks.pull.after.remote` command. Notice that in order to use `wp core version` command we have to move inside the WordPress root before; this way we DRY up our config.
+You can declare and assign values to arbitrary variables anywhere. In the following example we declare the `prod_wp_path` at the very beginning of `production` section in `movefile.yml` in order to use it both in `production.wordpress_path` and `hooks.pull.after.remote` command. Notice that in order to use `wp core version` command we have to move inside the WordPress root before; this way we DRY up our config.
 
 ```yml
-<% prod_wp_path = "/home/sshwordmove/sshwordmove.welaika.com" %>
-
 global:
   sql_adapter: 'wpcli'
 
@@ -100,6 +98,7 @@ local:
     [...]
 
 production:
+  <% prod_wp_path = "/home/sshwordmove/sshwordmove.welaika.com" %>
   vhost: "http://sshwordmove.welaika.com"
   wordpress_path: <%= prod_wp_path %> # use an absolute path here
 
