@@ -1,7 +1,6 @@
 # Tips and tricks for the most demanding
 
-
-### Aliases
+## Aliases
 
 Since Wordmove 2.2.0, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
@@ -44,7 +43,7 @@ production:
     name: db_production
 ```
 
-### Code interpolation
+## Code interpolation
 
 `movefile.yml` is a YAML file, but it is parsed as an ERB template before being cruched and transformed into an object. This means that you can add dynamic and programmatic behaviours to your config. The language beneath is Ruby, but there are some scenarios where Ruby could be transparent or very easy to use at least.
 
@@ -82,3 +81,43 @@ Guess what? My `wordpress_path` will end to be "/Users/fuzzy/dev/project_name".
 `ENV` is a Ruby Class which acts like a hash-like accessor for environment variables, just like it was an Array.
 
 Easy and convenient, isn't it? Read more about ERB [here](https://puppet.com/docs/puppet/5.3/lang_template_erb.html) and more about `ENV` [here](http://ruby-doc.org/core-2.4.2/ENV.html)
+
+### Using local variables with interpolations
+
+You can declare and assign values to arbitrary variables anywhere. In the following example we declare the `prod_wp_path` at the very beginning of `movefile.yml` in order to use it both in `production.wordpress_path` and `hooks.pull.after.remote` command. Notice that in order to use `wp core version` command we have to move inside the WordPress root before; this way we DRY up our config.
+
+```yml
+<% prod_wp_path = "/home/sshwordmove/sshwordmove.welaika.com" %>
+
+global:
+  sql_adapter: 'wpcli'
+
+local:
+  vhost: "http://localhost:8080"
+  wordpress_path: "<%= ENV['WORDPRESS_WORKS_PATH'] %>/sshwordmove" # use an absolute path here
+
+  database:
+    name: "sshwordmove"
+    user: "root"
+    password: ""
+    host: "localhost"
+
+production:
+  vhost: "http://sshwordmove.welaika.com"
+  wordpress_path: <%= prod_wp_path %> # use an absolute path here
+
+  database:
+    [...]
+
+  exclude:
+    [...]
+
+  ssh:
+    [...]
+
+  hooks:
+    pull:
+      after:
+        remote:
+          - 'cd <%= prod_wp_path %> && wp core version'
+```
