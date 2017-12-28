@@ -6,6 +6,7 @@ Welcome to the wordmove wiki!
 * [[Multiple environments explained]]
 * [[Usage and flags explained]]
 * [[Hooks]]
+* [[YAML tips]]
 
 # Knowledge Base
 
