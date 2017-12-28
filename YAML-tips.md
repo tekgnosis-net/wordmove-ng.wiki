@@ -45,7 +45,7 @@ production:
 
 ## Code interpolation
 
-`movefile.yml` is a YAML file, but it is parsed as an ERB template before being cruched and transformed into an object. This means that you can add dynamic and programmatic behaviours to your config. The language beneath is Ruby, but there are some scenarios where Ruby could be transparent or very easy to use at least.
+`movefile.yml` is a YAML file, but it is parsed as an ERB template before being crunched and transformed into an object. This means that you can add dynamic and programmatic behaviors to your config. The language beneath is Ruby, but there are some scenarios where Ruby could be transparent or very easy to use at least.
 
 I'm leaving as example one of the conventions we use in weLaika, in order to easily move a project between different developers.
 
