@@ -10,6 +10,10 @@ Commands:
   wordmove pull            # Pulls WP data from remote host to the local machine
   wordmove push            # Pushes WP data from local machine to remote host
 ```
+
+***
+
+
 ```
 > wordmove help doctor
 Usage:
@@ -23,6 +27,8 @@ The `doctor` will check peer dependencies in your local environment, including c
 The most important task it execute is a formal validation of your `movefile.yml` using schemas defined [here](https://github.com/welaika/wordmove/tree/master/lib/wordmove/assets). We will keep a close eye on schemas definition, in order to be sure they cover all the expected use cases.
 
 This command is useful to debug environmental problems and it should always be used before opening an issue. If the `doctor` reports you an error, be sure to report it in your issue too.
+
+***
 
 ```
 ⟩ wordmove help push
@@ -48,6 +54,8 @@ Options:
 Pushes WP data from local machine to remote host
 ```
 
+***
+
 ```
 ⟩ wordmove help pull
 Usage:
@@ -71,6 +79,8 @@ Options:
 
 Pulls WP data from remote host to the local machine
 ```
+
+***
 
 ### Push/Pull flags explanation
 Flags gives you the control on which folders/components will be pushed/pulled
