@@ -1,9 +1,9 @@
 First of all: **movefile.yml** is a YAML file. If you really have no idea take a look at [this cookbook](http://yaml.org/YAML_for_ruby.html). It is abused in the ruby world, but YAML is used as well in the PHP frameworks world.
 
-Just one recommendation before the rude doc
+Just some notes before the rude doc
 
 #### 2 space indentation delines the data structure!
-#### It's not optional nor coincidental! 
+**It's not optional nor coincidental!**
 
 Wordmove's configuration file naming is valid in different flavours:
 
@@ -13,6 +13,10 @@ Wordmove's configuration file naming is valid in different flavours:
 * `Movefile` (backward compatibility [ref](https://github.com/welaika/wordmove/issues/46))
 
 If this is clear, let's go.
+
+#### Doctor
+
+The `doctor` [command](https://github.com/welaika/wordmove/wiki/Usage-and-flags-explained) will harldy try to do formal validation on your `movefile.yml`. Please, use it when something blows up, at least as source of information to report an issue on the tracker.
 
 ### First level keys: the environments
 
@@ -51,7 +55,7 @@ production:
 
 More about environments can be found in the wiki article [Multiple environments explained](https://github.com/welaika/wordmove/wiki/Multiple-environments-explained)
 
-### Per environment options: global
+### Global options
 
 ```yaml
 global:
@@ -64,7 +68,7 @@ global:
 
 `sql_adapter` introduces support to wp-cli's `search-replace` command as DB adapter. In order to enable wp-cli as adapter you must have wp-cli correctly installed (thus in your $PATH) and change the value to `"wpcli"`.
 
-Please note: **this is considered experimental**. No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` option.
+No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` option.
 
 You'll see the exact executed command in STDOUT
 
@@ -88,6 +92,8 @@ but it's up to you knowing how to configure your WP ;)
 
 ____
 
+
+
 ```yaml
 local:
   wordpress_path: "/home/me/dev/site"
@@ -98,6 +104,8 @@ local:
 Is simply the **absolute** path of you installation. With or without heading slash should work the same.
 
 ____
+
+
 ```yaml
 local:
   database:
@@ -110,7 +118,7 @@ local:
     mysqldump_options: "--max_allowed_packet=50MB" # Only available if using SSH
 ```
 
-> mandatory keys are: name, user, password, host
+> mandatory keys: name, user, password, host
 
 Here we point to our local database; I think it self-explaining. In other situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet.
 Lastly, you can pass as a string any `mysqldump` accepted option inside the `mysqldump_options` key, e.g.:
@@ -123,7 +131,6 @@ mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplug
 
 As stated before you can have any number of remote configured and named as you need. Each of the remotes accepts the same set of configurations.
 
-____
 ```
 production:
   vhost:
@@ -136,8 +143,10 @@ These work exactly as per the `local` environment. Read the previous section, bu
 
 1. If you use FTP as transfer protocol, the `wordpress_path` **will be the relative path** as you'll see inside your user's FTP jail. Usually it's something like `/html` or `/htdocs`. It's up to you to know how your hosting works ;)
 
-2. A note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and from there inside it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective ;) We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
+2. A note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and within there it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective. We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
 ____
+
+
 ```yaml
 production:
   exclude:
@@ -162,6 +171,8 @@ The list of files listed under the `exclude` key will be ignored during `push` a
 In the snippet above are listed the default options.
 
 ___
+
+
 ```yaml
 paths:
   wp_content: "wp-content-custom"
@@ -178,6 +189,8 @@ paths:
 With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be displayed in the Wordmove file for both local and external environments; for example, staging and production.
 
 ____
+
+
 ```yaml
 production:
   ssh:
@@ -189,6 +202,8 @@ production:
 These two keys configure Wordmove with the desired protocol. We wish and recommend you use SSH over FTP. You can't have both the protocols present inside a single remote, but you can have multiple remotes with different protocols.
 
 ____
+
+
 ```yaml
 production:
   ssh:
@@ -203,26 +218,99 @@ production:
       password: "password" # password is optional, will use public keys if available.
 ```
 
-> mandatory keys: host, user
+> mandatory key: host
 
+* `user` the user on the remote host
 * `port` is self-explanatory
 * `password` is a deprecated option which lets you hardcode your ssh password inside the `movefile.yml`. Read [here](https://github.com/welaika/wordmove/wiki/%5Bdeprecated%5D-SSH-password-inside-Movefile) for more informations.
 * `rsync_options` lets you pass any rsync valid option to the underlying rsync (you bet). This is just a proxy/command builder, so keep in mind that options are accepted based on the rsync version installed on your machine
 * `gateway` lets you use another ssh server as a proxy to your final destination. Also here `password` is depracated.
 
+Please note that the only mandatory key is `host`, because you can configure SSH connections in `~/.ssh/config`, thus using the specified host will call in all the options expressed there. For example, having a `~/.ssh/config` with
+
+```conf
+Host client_X_staging
+  Hostname 79.99.8.94
+  User welaika
+  Port 1337
+  ProxyCommand ssh code -W %h:%p
+```
+
+you can fill `movefile.yml` just like this
+
+```yml
+staging:
+  ssh:
+    host: client_X_staging
+```
+
 ____
+
+
 ```yaml
-ftp:
-  user: "user"
-  password: "password"
-  host: "host"
-  passive: true
-  scheme: "ftps" # default "ftp"
+production:
+  ftp:
+    user: "user"
+    password: "password"
+    host: "host"
+    passive: true
+    scheme: "ftps" # default "ftp"
 ```
 
 > mandatory keys: user, password, host
 
 The only note about these options is about `scheme`: it defaults to `ftp` and the only alternative option is `ftps`. `passive` can be `true` or `false` based on your hosting.
+
+Please note that having `password` as mandatory key, makes this configuration security sensitive, thus risky to be put on a Git repository.
+
+***
+
+
+
+```yaml
+production:
+  hooks: # Remote hooks won't work with FTP
+    push:
+      before:
+        local:
+          - 'echo "Do something locally before push"'
+        remote:
+          - 'echo "Do something remotely before push"'
+      after:
+        local:
+          - 'echo "Do something locally after push"'
+        remote:
+          - 'echo "Do something remotely after push"'
+    pull:
+      before:
+        local:
+          - 'echo "Do something locally before pull"'
+        remote:
+          - 'echo "Do something remotely before pull"'
+      after:
+        local:
+          - 'echo "Do something locally after pull"'
+        remote:
+          - 'echo "Do something remotely after pull"'
+```
+
+> Entire `hooks` section in optional
+>
+> @since 2.4
+
+`hooks` are separated in 2 groups: `push` and `pull`. Each group of commands will be evaluated while performing the matching action (`wordmove push`/`wordmove pull`).
+
+Hooks will ignore what you will push or pull: they will be evaluated if you do `wordmove push --all` as much as you'd have done `wordmove push --themes`. I think making this more configurable would ends in an unusable mess of configurations.
+
+Each group of hooks split itself in two subgroups: `before` and `after`. Commands brought by these groups will be executes at the matching timing: before pushing/pulling or after have pushed/pulled.
+
+The deeper and last split is between `local` and `remote`. This the environment where the commands will run. `remote` environment will obviously be the one where the configuration is contained.
+
+Remote hooks can't run over FTP; you will be warned if you'll try to do that.
+
+It's redundant to say, but: `hooks` cannot be configured in the `local` environment.
+
+You can read more about hooks on the dedicated [wiki page](https://github.com/welaika/wordmove/wiki/Hooks).
 
 ## YAML tips
 
