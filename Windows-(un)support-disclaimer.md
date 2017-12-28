@@ -1,3 +1,9 @@
+### Windows 10?
+
+**Big up**: https://github.com/welaika/wordmove/wiki/How-to-install-Wordmove-on-Windows-10-with-Bash thanks to @phidodido
+
+***
+
 We've noticed a number of issues in regard of the usage of **Wordmove on Microsoft Windows**. So we decided to write down this little disclaimer.
 
 #### We don't use Windows
@@ -8,10 +14,6 @@ This means that Wordmove's developers can't help out with problems concerning th
 #### This doesn't mean Wordmove can't work on Windows
 
 Ruby and rubygems works great on Windows. Despite this it could be possible that some implementations and features wasn't designed with windows in mind. Wordmove's developers can't test the gem on Windows and so they can test only bugs reproducible on Mac/Linux OSs.
-
-#### Windows 10?
-
-**Big up**: https://github.com/welaika/wordmove/wiki/How-to-install-Wordmove-on-Windows-10-with-Bash thanks to @phidodido
 
 #### You can open issues anyway
 
