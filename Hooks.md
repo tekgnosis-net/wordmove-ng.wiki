@@ -58,10 +58,11 @@ hooks:
         - 'npx webpack' # run webpack to build frontend
         - 'rm -rf ./tmp/*' # blank local temp directory
     after:
+      local:
+        - 'bash ./scripts/slack_notify.sh' # notify colleagues/customers on Slack/Ryver chat
       remote:
         - 'wp rewrite flush' # you know that :)
         - 'wp option set blog_public 0' # hide WP from search engine on staging
-        - 'bash ./scripts/slack_notify.sh' # notify colleagues/customers on Slack/Ryver chat
         - 'find . -type f -exec chmod 664 {}+' # fix permissions and blame your hosting provider
         - 'find . -type d -exec chmod 755 {}+' # N.B.: blaming is not yet supported by Wordmove
 ```
