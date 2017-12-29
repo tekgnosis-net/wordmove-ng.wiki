@@ -36,6 +36,10 @@ Commands **must be quoted**. Prefer single quote, since double quotes are often 
 
 Hooks are under the vigilance of the `doctor` command, so you can `wordmove doctor` to check their formal validation.
 
+### User interface example
+
+![hooks UI](https://cl.ly/1A1Q1d1V3w2R/[5748541ed3776e40d7c0ceed04bd5b55]_Image%202017-12-28%20at%206.49.50%20PM.png)
+
 ### Execution path
 
 Remote hooks will be run in the $HOME directory of your user. If your home is not your site's document root and if you want to run, e.g. a `wp` command, you will have to `cd` by yourself:
