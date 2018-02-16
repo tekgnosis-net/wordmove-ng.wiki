@@ -52,8 +52,8 @@ fi
 To get wordmove running in vagrant:
 
 ```
-$ apt-get install -y ruby-dev
-$ gem install rubygems-update
-$ update_rubygems
-$ gem install wordmove
+$ sudo apt-get install -y ruby-dev
+$ sudo gem install rubygems-update
+$ sudo update_rubygems
+$ sudo gem install wordmove
 ```
