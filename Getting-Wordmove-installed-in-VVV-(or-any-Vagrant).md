@@ -52,8 +52,22 @@ fi
 To get wordmove running in vagrant:
 
 ```
-$ sudo apt-get install -y ruby-dev
-$ sudo gem install rubygems-update
-$ sudo update_rubygems
-$ sudo gem install wordmove
+$ apt-get install -y ruby-dev
+$ gem install rubygems-update
+$ update_rubygems
+$ gem install wordmove
+```
+
+## tl;dr alternative
+There are two different versions of ruby installed: for normal users and for sudo.
+The ruby version for sudo is 1.9 while the ruby version for nomal users is 2.4.
+
+"sudo gem install wordmove" will give an error because Ruby version >= 2.2.2 is required.
+
+"gem install wordmove" will give an error because normal users don't have permission to install a gem.
+
+The [solution](https://github.com/net-ssh/net-ssh/issues/358) is to make the ruby directory publicly writeable with
+```
+sudo chmod -R 777 /usr/local/rvm/gems/ruby-2.4.1
+gem install wordmove
 ```
