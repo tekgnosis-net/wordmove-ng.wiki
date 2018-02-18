@@ -59,7 +59,7 @@ $ gem install wordmove
 ```
 
 ## tl;dr alternative
-There are two different versions of ruby installed: for normal users and for sudo.
+There are two different versions of ruby installed in VVV: for normal users and for sudo.
 The ruby version for sudo is 1.9 while the ruby version for nomal users is 2.4.
 
 "sudo gem install wordmove" will give an error because Ruby version >= 2.2.2 is required.
