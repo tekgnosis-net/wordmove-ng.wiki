@@ -8,17 +8,21 @@ When `wordmove` tries to open this dump file, it raises `invalid byte sequence i
 
 # What should I do?
 
+## Use `--hex-blob` mysqldump's flag (recommended)
+
+Thanks @360Zen ([ref](https://github.com/welaika/wordmove/issues/448))
+
+> Anyway, adding the `--hex-blob` flag to `mysqldump_options` seems to perfectly address the issue. It converts all binary columns to hex code, which is conveniently UTF-8-friendly, thereby avoiding any issues with the adapter. I know that this flag has the potential to create larger dump files, but given that it fixes a known Wordmove bug/issue, I wonder if it would be worth including as part of the default dump settings. If nothing else, I would suggest adding `mysqldump_options: --hex-blob` as a possible workaround on the wiki page I referenced above.
+
 ## Using SqlAdapter::Default
  
 You should use UTF-8 for all of your `varchar`/`text` database columns, taking care of invalid characters (if any). Please, [search on stackoverflow](http://stackoverflow.com/search?q=mysql+convert+utf8). You are not alone :)
 
 We had scenarios were the problem was inside specific 3rd party tables created by plugins; if it fits your needs, you can ignore those tables while dumping (refer to the wiki for more documentation about how to do that).
 
-## Use SqlAdapter::Wpcli (experimental)
+## Using SqlAdapter::Wpcli
 
-You can try the new SqlAdapter introduced since version 2.1.0. [Here are docs](https://github.com/welaika/wordmove/wiki/Movefile-configurations-explained#per-environment-options-global)
-
-Since it is experimental do not try this directly on a production system, or anyway get ready to use the backups stored automatically in `wp-content` folder, report an issue and do not blame us too much :P
+You can try the new SqlAdapter introduced since version 2.1.0. [Here are docs](https://github.com/welaika/wordmove/wiki/Movefile-configurations-explained#per-environment-options-global). This could fix this problem in certain situations.
  
 # I have a better idea
  
@@ -52,6 +56,10 @@ If you think this problem could be managed automagically in `wordmove` without l
 
 # Solutions / suggestions from the comunity
 ## Add your own here :)
+
+### @360Zen
+
+Suggested the above recommended solution 🎉 
 
 ### @anhdq1801
 
