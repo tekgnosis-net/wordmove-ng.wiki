@@ -59,16 +59,18 @@ More about environments can be found in the wiki article [Multiple environments 
 
 ```yaml
 global:
-  sql_adapter: "default"
+  sql_adapter: "wpcli"
 ```
 
 > mandatory
 >
 > @since 2.1.0
 
-`sql_adapter` introduces support to wp-cli's `search-replace` command as DB adapter. In order to enable wp-cli as adapter you must have wp-cli correctly installed (thus in your $PATH) and change the value to `"wpcli"`.
+`sql_adapter` introduces support to wp-cli's `search-replace` command as DB adapter. If you want to switch back to the old built-in adapter, you can set this option to `default`.
 
-No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` option.
+> Funny is that `default` adapter is no more the default, but it retains its old naming. Sorry for the confusion.
+
+No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` and `--allow-root` options.
 
 You'll see the exact executed command in STDOUT
 
@@ -114,14 +116,19 @@ local:
     password: "toor"
     host: "localhost"
     port: 3306
-    charset: "utf8"
     mysqldump_options: "--max_allowed_packet=50MB" # Only available if using SSH
+    mysql_options: --protocol=TCP # mysql command is used to import db
 ```
 
 > mandatory keys: name, user, password, host
+>
+> @since 3.0.0 `database.charset` option is no more supported. Pass the '--default-charecter-set' flag into `database.mysqldump_options` or to `database.mysql_options` instead, if you need to set the same option.
 
-Here we point to our local database; I think it self-explaining. In other situations you can alter `port` and `charset` to suite your needs, otherwise we'll use the default as per the above snippet.
-Lastly, you can pass as a string any `mysqldump` accepted option inside the `mysqldump_options` key, e.g.:
+Here we point to our local database; I think it self-explaining. In other situations you can alter `port` to suite your needs, otherwise we'll use the default as per the above snippet.
+
+You can pass as a string any `mysqldump` accepted option inside the `mysqldump_options` key.
+
+You can pass as a string any `mysql` accepted option inside the `mysql_options` key.
 
 ```
 mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplugin_submits --ignore-table=dbname.wp_cf7dbplugin_st"
