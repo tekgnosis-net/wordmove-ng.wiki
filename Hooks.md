@@ -42,13 +42,11 @@ Hooks are under the vigilance of the `doctor` command, so you can `wordmove doct
 
 ### Execution path
 
-Remote hooks will be run in the $HOME directory of your user. If your home is not your site's document root and if you want to run, e.g. a `wp` command, you will have to `cd` by yourself:
+~~Remote hooks will be run in the $HOME directory of your user. If your home is not your site's document root and if you want to run, e.g. a `wp` command, you will have to `cd` by yourself:~~
 
-    - 'cd /var/www/htdocs/mysite && wp plugin list'
+**Since v3.0.0** remote hooks will be run inside `wordpress_path` as per your `movefile.yml` configuration.
 
 Local hooks will be run from the directory where `wordmove` was invoked.
-
-We are thinking about implementing an "auto-cd-to" option, but we have not a bright opinion yet. 
 
 ## Why hooks, by examples
 
