@@ -272,8 +272,6 @@ Please note that having `password` as mandatory key, makes this configuration se
 
 ***
 
-
-
 ```yaml
 production:
   hooks: # Remote hooks won't work with FTP
@@ -318,6 +316,42 @@ Remote hooks can't run over FTP; you will be warned if you'll try to do that.
 It's redundant to say, but: `hooks` cannot be configured in the `local` environment.
 
 You can read more about hooks on the dedicated [wiki page](https://github.com/welaika/wordmove/wiki/Hooks).
+
+***
+
+```yaml
+production:
+  forbid:
+    push:
+      db: false
+      plugins: false
+      themes: false
+      languages: false
+      uploads: false
+      mu-plugins: false
+    pull:
+      db: false
+      plugins: false
+      themes: false
+      languages: false
+      uploads: false
+      mu-plugins: false
+```
+
+> Entire `forbid` section in optional
+>
+> @since 3.0
+
+`forbid` section needs to forbid ([!](http://i0.kym-cdn.com/photos/images/original/000/001/122/xzibit-happy.jpg)) Wordmove's actions by config. By mean of *actions* we're speaking about `push`/`pull` plus a specific *task*.
+In the example above we have the complete list of *tasks* available to each *action* with default configurations (`false` value).
+
+`forbid`den tasks will ignore command line flags. So if you have `forbid.push.db: true` in your `movefile.yml` and you'll call `wordmove push -d` you will have a warning such as:
+
+![Forbid warning message example](https://cl.ly/2O2n2h2F3W3l/[9f6dedc3fea49b974cd00da07af7e73e]_Image%202018-04-06%20at%204.06.08%20PM.png)
+
+Note that *tasks* names are the same as in the long form of the command line flags.
+
+Note that value **must be BOOLEAN**, not strings. `wordmove doctor` is able to detect such errors.
 
 ## YAML tips
 
