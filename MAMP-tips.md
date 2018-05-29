@@ -27,6 +27,8 @@ copy the resulting path and try to lunch it. I'm considering from now on that th
 ```bash
 $ echo '# Add MAMP bin directory into $PATH' >> ~/.bashrc
 $ echo 'PATH="/Applications/MAMP/Library/bin:$PATH"' >> ~/.bashrc
+$ echo "PHP_VERSION=$(ls /Applications/MAMP/bin/php/ | sort -n | tail -1)" >> ~/.bashrc
+$ echo 'export PATH=/Applications/MAMP/bin/php/${PHP_VERSION}/bin:$PATH' >> ~/.bashrc
 ```
 
 ```bash
