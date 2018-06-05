@@ -193,7 +193,7 @@ paths:
 
 > optional
 
-With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be displayed in the Wordmove file for both local and external environments; for example, staging and production.
+With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be configured in the Wordmove file for both local and external environments; for example, staging and production.
 
 ____
 
