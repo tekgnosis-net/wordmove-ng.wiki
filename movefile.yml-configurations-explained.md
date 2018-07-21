@@ -29,7 +29,7 @@ production:
   ...
 ```
 
-These are the default first level keys and denotes your environments. `global ` ad `local` are **mandatory**. `global` is not really an environment, but is the place where we put options which change global behaviours. `production` is a convention for naming the remote env, but you can rename it as you like:
+These are the default first level keys and denotes your environments. `global ` and `local` are **mandatory**. `global` is not really an environment, but is the place where we put options which change global behaviours. `production` is a convention for naming the remote env, but you can rename it as you like:
 
 ```yaml
 global:
