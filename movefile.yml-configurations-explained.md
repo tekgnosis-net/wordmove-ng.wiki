@@ -140,17 +140,22 @@ As stated before you can have any number of remote configured and named as you n
 
 ```
 production:
-  vhost:
-  wordpress_path:
-  database:
-    ...
+  vhost: 'https://example.com'
+  wordpress_path: '/htdocs/html'
+  # wordpress_absolute_path: '/var/www/wordpress/html'
 ```
+
+> mandatory keys: vhost, wordpress_path
 
 These work exactly as per the `local` environment. Read the previous section, but the following exceptions:
 
 1. If you use FTP as transfer protocol, the `wordpress_path` **will be the relative path** as you'll see inside your user's FTP jail. Usually it's something like `/html` or `/htdocs`. It's up to you to know how your hosting works ;)
 
-2. A note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and within there it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective. We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
+2. If you use FTP as transfer protocol, you should also specify the absolute FTP path as `wordpress_absolute_path` (you may need to recover this from the __FILE__ magic constant
+
+3. **Omit `wordpress_absolute_path` if you are on SSH**
+
+> @note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and within there it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective. We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
 ____
 
 
@@ -260,15 +265,23 @@ production:
     user: "user"
     password: "password"
     host: "host"
+    port: 21
     passive: true
     scheme: "ftps" # default "ftp"
 ```
 
 > mandatory keys: user, password, host
 
-The only note about these options is about `scheme`: it defaults to `ftp` and the only alternative option is `ftps`. `passive` can be `true` or `false` based on your hosting.
+* `scheme`: it defaults to `ftp` and could be `ftps` or `sftp`.
+* `passive`: can be `true` or `false` based on your hosting.
+* `port`: must be integer. If omitted will default to 21 or to 22 if `scheme` is configured to `sftp`
+* `host`: do not include protocol and/or port in the host, but use `scheme` and `port` configurations instead.
 
 Please note that having `password` as mandatory key, makes this configuration security sensitive, thus risky to be put on a Git repository.
+
+> @note `wordpress_absolute_path` should be used together with wordpress_path when using FTP, based on your hosting configuration.
+
+> @since 3.2.0 introduced `sftp` scheme and `port` configuration
 
 ***
 
