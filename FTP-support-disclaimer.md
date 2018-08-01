@@ -9,3 +9,7 @@ The more we hear and think about new features requests the more we feel FTP supp
 Thus we **can't assure the future development of Wordmove will always consider FTP** as a fully **supported** protocol, even taking it compatible with features included as of version 1.3.1.
 
 Fortunately nowadays all of us has great and cheap hosting solutions at disposal whom offer SSH connectivity; so we hope to welcome you all in the 21th century ASAP ;)
+
+#### SFTP
+
+Since v3.2.0 wordmove fully support SFTP protocol, with same functionalities as FTP. See release notes for more info.
