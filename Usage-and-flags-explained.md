@@ -113,11 +113,11 @@ Print more info on screen
 Do not execute transfers
 
 ##### -e, [--environment=ENVIRONMENT]
-Set the remote environment when multiple are defined inside the `Movefile`
+Set the remote environment when multiple are defined inside the `movefile.yml`
 E.g.: `wordmove push -e production -d`
 
 ##### -c, [--config=CONFIG]
-_add description_
+Declare an alternate config name. The path/filename will be treated as relative to the directory from where the command was invoked and anyway inside the project's root. Is not possible to declare a path outside the project root at the moment.
 
 ##### [--no-adapt]
 _add description_
