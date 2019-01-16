@@ -23,7 +23,10 @@ Run the following commands in Bash:
 Run the following command in Bash:
 > ssh-keygen -t rsa
 
-Go to the folder: C:\Users\YOUR_USERNAME\AppData\Local\Lxss\home\LINUX_USERNAME.  
+Go to the folder: %localappdata%\Packages\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\LocalState\rootfs\home\LINUX_USERNAME\.ssh
+
+To see this folder you have to uncheck "Hide protected operating system files" in the folder and search options.
+
 Here you can find your public SSH key ~\\.ssh\id_rsa.pub.  
 Go to the admin panel of your host, e.g. https://www.siteground.com, and add this key in the SSH options.
 
