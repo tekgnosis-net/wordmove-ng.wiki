@@ -71,3 +71,8 @@ The [solution](https://github.com/net-ssh/net-ssh/issues/358) is to make the ru
 sudo chmod -R 777 /usr/local/rvm/gems/ruby-2.4.1
 gem install wordmove
 ```
+
+On Ubuntu 14.04.5 LTS - Latest VVV 23.01.2018
+```
+sudo chmod -R 777 /usr/local/rvm/gems/ruby-2.4.1
+```
