@@ -74,5 +74,5 @@ gem install wordmove
 
 On Ubuntu 14.04.5 LTS - Latest VVV 23.01.2018
 ```
-sudo chmod -R 777 /usr/local/rvm/gems/ruby-2.4.1
+sudo chmod -R 777 /usr/share/rvm/gems/ruby-2.4.0
 ```
