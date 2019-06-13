@@ -7,6 +7,7 @@ Welcome to the wordmove wiki!
 * [[Usage and flags explained]]
 * [[Hooks]]
 * [[YAML tips]]
+* [[Envoronment variables]] (and `.env`)
 
 # Knowledge Base
 
