@@ -7,10 +7,12 @@ Welcome to the wordmove wiki!
 * [[Usage and flags explained]]
 * [[Hooks]]
 * [[YAML tips]]
-* [[Envoronment variables]] (and `.env`)
+* [[Environment variables]] (and `.env`)
 
 # Knowledge Base
 
-Please, search into the "Pages" sidebar on the right.
+Please, search into the "Pages" sidebar on the right: there are a lot of info hidden there!
+
+* [[Install the appropriate Ruby version]] 
 
 # [[Contributor Guide]]
