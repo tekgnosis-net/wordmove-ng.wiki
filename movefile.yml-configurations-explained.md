@@ -292,31 +292,26 @@ production:
   hooks: # Remote hooks won't work with FTP
     push:
       before:
-        local:
-          - 'echo "Do something locally before push"'
-        remote:
-          - 'echo "Do something remotely before push"'
+        - command: 'echo "do something"'
+          where: local
+          raise: false # raise is true by default
       after:
-        local:
-          - 'echo "Do something locally after push"'
-        remote:
-          - 'echo "Do something remotely after push"'
+        - command: 'echo "do something"'
+          where: remote
     pull:
       before:
-        local:
-          - 'echo "Do something locally before pull"'
-        remote:
-          - 'echo "Do something remotely before pull"'
+        - command: 'echo "do something"'
+          where: local
+          raise: false
       after:
-        local:
-          - 'echo "Do something locally after pull"'
-        remote:
-          - 'echo "Do something remotely after pull"'
+        - command: 'echo "do something"'
+          where: remote
 ```
 
 > Entire `hooks` section in optional
 >
 > @since 2.4
+> @since 5.0 the data structure has changed
 
 `hooks` are separated in 2 groups: `push` and `pull`. Each group of commands will be evaluated while performing the matching action (`wordmove push`/`wordmove pull`).
 
@@ -324,11 +319,17 @@ Hooks will ignore what you will push or pull: they will be evaluated if you do `
 
 Each group of hooks split itself in two subgroups: `before` and `after`. Commands brought by these groups will be executes at the matching timing: before pushing/pulling or after have pushed/pulled.
 
-The deeper and last split is between `local` and `remote`. This the environment where the commands will run. `remote` environment will obviously be the one where the configuration is contained.
+The deeper and last there is a sequence of object with 3 keys:
+
+* `command`: the actual command to run as a string (please single quote it to be safe)
+* `where`: accepts `local` or `remote`; indicates where the command will be run
+* `raise`: default to `true`; if set to `false` wordmove will continue its operations even if the command will fail (exit status > 0)
 
 Remote hooks can't run over FTP; you will be warned if you'll try to do that.
 
 It's redundant to say, but: `hooks` cannot be configured in the `local` environment.
+
+Hooks must be configured in each remote environment you wish to use them.
 
 You can read more about hooks on the dedicated [wiki page](https://github.com/welaika/wordmove/wiki/Hooks).
 
