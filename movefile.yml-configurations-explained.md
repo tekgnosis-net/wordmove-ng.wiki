@@ -182,6 +182,8 @@ production:
 The list of files listed under the `exclude` key will be ignored during `push` and `pull` operations. This let you do not push some files or folders or let you do not delete files which exist on the remote only.
 In the snippet above are listed the default options.
 
+Note that these strings will be translated each into on `--exclude xxx` rsync's directive; this means that you could use there all the black magic you should've learned from the rsync's man page (see [[Work only on specific plugins or themes]] for an example).
+
 ___
 
 
