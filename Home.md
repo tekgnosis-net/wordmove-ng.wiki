@@ -13,6 +13,7 @@ Welcome to the wordmove wiki!
 
 Please, search into the "Pages" sidebar on the right: there are a lot of info hidden there!
 
-* [[Install the appropriate Ruby version]] 
+* [[Install the appropriate Ruby version]]
+* [[Work only on specific plugins]]
 
 # [[Contributor Guide]]
