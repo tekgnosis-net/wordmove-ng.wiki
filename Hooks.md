@@ -1,5 +1,9 @@
 > You can find general hooks usage information in [[movefile.yml configurations explained]]. This is a sort of F.A.Q. before any question has been made.
 
+## Wordmove <=4.0.1
+
+> We preserve documentation for older version of the "hooks" feature.
+
 Wordmove has 8 hooks which will be called if populated with commands. This is how they are represented in the `movefile.yml`:
 
 ```yml
