@@ -15,5 +15,6 @@ Please, search into the "Pages" sidebar on the right: there are a lot of info hi
 
 * [[Install the appropriate Ruby version]]
 * [[Work only on specific plugins or themes]]
+* [[Rsync options in Continuous Delivery context]]
 
 # [[Contributor Guide]]
