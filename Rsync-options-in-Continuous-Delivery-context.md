@@ -1,4 +1,4 @@
-Wordmove by dafault will use `rsync` with `-rlpt` options. In a Continuous Delivery context these options are not always the best:
+Wordmove by default will use `rsync` with `-rlpt` options. In a Continuous Delivery context these options are not always the best:
 
 * `--recursive` 👍 
 * `--links` 👍 
