@@ -149,7 +149,7 @@ local:
 >
 > @since 3.0.0 `database.charset` option is no more supported. Pass the '--default-charecter-set' flag into `database.mysqldump_options` or to `database.mysql_options` instead, if you need to set the same option.
 
-Here we point to our local database; I think it self-explaining. In other situations you can alter `port` to suite your needs, otherwise we'll use the default as per the above snippet.
+Here we point to our local database; I think it's self-explaining. In other situations you can alter `port` to suite your needs, otherwise we'll use the default as per the above snippet.
 
 You can pass as a string any `mysqldump` accepted option inside the `mysqldump_options` key.
 
@@ -157,6 +157,12 @@ You can pass as a string any `mysql` accepted option inside the `mysql_options` 
 
 ```
 mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplugin_submits --ignore-table=dbname.wp_cf7dbplugin_st"
+```
+
+`mysqldump_options` and `mysql_options` will be passed to the command line **as they are**; this means that you must provide adequate escaping, for example if you have spaces in paths, just as you'd do on the command line; e.g.:
+
+```
+mysqldump_options: '--socket "/Users/fuzzy/Library/Application\ Support/Local/run/t1K8tNBor/mysqld.sock"'
 ```
 
 ### Per environment options: remotes
