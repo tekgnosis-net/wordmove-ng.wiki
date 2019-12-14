@@ -176,9 +176,11 @@ production:
   vhost: 'https://example.com'
   wordpress_path: '/htdocs/html'
   # wordpress_absolute_path: '/var/www/wordpress/html'
+  database:
+    [...]
 ```
 
-> mandatory keys: vhost, wordpress_path
+> mandatory keys: vhost, wordpress_path, database
 
 These work exactly as per the `local` environment. Read the previous section, but the following exceptions:
 
