@@ -350,7 +350,8 @@ production:
 
 > Entire `hooks` section in optional
 >
-> @since 2.4
+> @since 2.4 introduced
+>
 > @since 5.0 the data structure has changed
 
 `hooks` are separated in 2 groups: `push` and `pull`. Each group of commands will be evaluated while performing the matching action (`wordmove push`/`wordmove pull`).
