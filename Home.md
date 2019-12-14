@@ -17,4 +17,6 @@ Please, search into the "Pages" sidebar on the right: there are a lot of info hi
 * [[Work only on specific plugins or themes]]
 * [[Rsync options in Continuous Delivery context]]
 
-# [Contributor Guide](https://github.com/welaika/wordmove/blob/master/CONTRIBUTING.md)
+# Contributor Guide
+
+See https://github.com/welaika/wordmove/blob/master/CONTRIBUTING.md
