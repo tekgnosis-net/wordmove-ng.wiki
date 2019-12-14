@@ -1,20 +1,42 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+
+  - [Doctor](#doctor)
+  - [First level keys: the environments](#first-level-keys-the-environments)
+  - [Global options](#global-options)
+  - [Per environment options: local](#per-environment-options-local)
+    - [vhost](#vhost)
+    - [wordpress_path](#wordpress_path)
+    - [database](#database)
+  - [Per environment options: remotes](#per-environment-options-remotes)
+    - [exclude](#exclude)
+    - [paths](#paths)
+    - [ssh/ftp](#sshftp)
+      - [ssh](#ssh)
+      - [ftp](#ftp)
+    - [hooks](#hooks)
+    - [forbid](#forbid)
+- [YAML tips](#yaml-tips)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 First of all: **movefile.yml** is a YAML file. If you really have no idea take a look at [this cookbook](http://yaml.org/YAML_for_ruby.html). It is abused in the ruby world, but YAML is used as well in the PHP frameworks world.
 
 Just some notes before the rude doc
 
-#### 2 space indentation delines the data structure!
-**It's not optional nor coincidental!**
+1. **space indentation delines the data structure! It's not optional nor coincidental!**
 
-Wordmove's configuration file naming is valid in different flavours:
+2. Wordmove's configuration file naming is valid in different flavours:
 
-* `movefile.yml` (default)
-* `movefile.yaml`
-* `movefile` (backward compatibility)
-* `Movefile` (backward compatibility [ref](https://github.com/welaika/wordmove/issues/46))
+    * `movefile.yml` (default)
+    * `movefile.yaml`
+    * `movefile` (backward compatibility)
+    * `Movefile` (backward compatibility [ref](https://github.com/welaika/wordmove/issues/46))
 
 If this is clear, let's go.
 
-#### Doctor
+### Doctor
 
 The `doctor` [command](https://github.com/welaika/wordmove/wiki/Usage-and-flags-explained) will harldy try to do formal validation on your `movefile.yml`. Please, use it when something blows up, at least as source of information to report an issue on the tracker.
 
@@ -76,6 +98,8 @@ You'll see the exact executed command in STDOUT
 
 ### Per environment options: local
 
+#### vhost
+
 ```yaml
 local:
   vhost: "http://localhost:8080"
@@ -94,7 +118,7 @@ but it's up to you knowing how to configure your WP ;)
 
 ____
 
-
+#### wordpress_path
 
 ```yaml
 local:
@@ -107,6 +131,7 @@ Is simply the **absolute** path of you installation. With or without heading sla
 
 ____
 
+#### database
 
 ```yaml
 local:
@@ -138,6 +163,8 @@ mysqldump_options: "--max_allowed_packet=50MB --ignore-table=dbname.wp_cf7dbplug
 
 As stated before you can have any number of remote configured and named as you need. Each of the remotes accepts the same set of configurations.
 
+> @note: `production` is not a keyword, just an arbitrary example string that you can customize.
+
 ```
 production:
   vhost: 'https://example.com'
@@ -158,6 +185,7 @@ These work exactly as per the `local` environment. Read the previous section, bu
 > @note: you have always to configure the database credential based on how you configured `wp-config.php`; when working on a remote, `Wordmove` will firstly connect to it and within there it will connect to the database. So **do not imagine to connect from your laptop to the database**, but think from the WP install perspective. We think it's even easier to simply copy credential from the `wp-config.php`, isn't it?
 ____
 
+#### exclude
 
 ```yaml
 production:
@@ -186,6 +214,7 @@ Note that these strings will be translated each into on `--exclude xxx` rsync's 
 
 ___
 
+#### paths
 
 ```yaml
 paths:
@@ -204,6 +233,7 @@ With this option you can customize Wordpress internal paths if you put/name them
 
 ____
 
+#### ssh/ftp
 
 ```yaml
 production:
@@ -211,12 +241,13 @@ production:
   # ftp:
 ```
 
-> mutual and mandatory
+> alternatives and mandatory
 
 These two keys configure Wordmove with the desired protocol. We wish and recommend you use SSH over FTP. You can't have both the protocols present inside a single remote, but you can have multiple remotes with different protocols.
 
 ____
 
+##### ssh
 
 ```yaml
 production:
@@ -260,6 +291,7 @@ staging:
 
 ____
 
+##### ftp
 
 ```yaml
 production:
@@ -286,6 +318,8 @@ Please note that having `password` as mandatory key, makes this configuration se
 > @since 3.2.0 introduced `sftp` scheme and `port` configuration
 
 ***
+
+#### hooks
 
 ```yaml
 production:
@@ -334,6 +368,8 @@ Hooks must be configured in each remote environment you wish to use them.
 You can read more about hooks on the dedicated [wiki page](https://github.com/welaika/wordmove/wiki/Hooks).
 
 ***
+
+#### forbid
 
 ```yaml
 production:
