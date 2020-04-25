@@ -1,7 +1,15 @@
+___
+## WARNING ⚠️ 
+
+**As reported in https://github.com/welaika/wordmove/issues/598 the following documentation is outdated.**
+
+Anyone is welcome to update it and remove this warning accordingly.
+___
+
 ## Varying Vagrant Vagrants
 [VVV](https://github.com/Varying-Vagrant-Vagrants/VVV) is an open source [Vagrant](https://www.vagrantup.com/) configuration focused on WordPress development. You can easily configure VVV to be provisioned with wordmove on `vagrant provision`.
 
-To do so: 
+To do so:
 
 - Find the `provision` folder in your VVV root folder. 
 - Add the following to your `vvv-init.sh` file, or if you do no have one yet, create a file called `vvv-init.sh` and fill it with:
