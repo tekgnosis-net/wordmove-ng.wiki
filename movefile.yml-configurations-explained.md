@@ -92,9 +92,23 @@ global:
 
 > Funny is that `default` adapter is no more the default, but it retains its old naming. Sorry for the confusion.
 
-No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables` and `--allow-root` options.
+No futher options could be passed to `wp` command through Wordmove. We use `wp` as per https://codex.wordpress.org/Changing_The_Site_URL#wp-cli, adding the `—all-tables`, `--allow-root` options and `--path` flag.
+
+You can still use a `wp-cli.yml` config file as per [WP-CLI documentation](https://make.wordpress.org/cli/handbook/config/#config-files): since we're simply invoking your locally installed `wp` command, it will search for its own config.
 
 You'll see the exact executed command in STDOUT
+
+#### Note about the `--path` flag
+
+> @since 5.1.0
+
+Wordmove tries to support a lot of development configurations and practices. Some scaffolds consist in exhotic dirtrees, some practices require to work within a theme/plugin folder, and so on. Wordmove will invoke the `wp` command from the path wordmove self was invoked, and this could lead WP-CLI to some confusion about where the WP path actually is.
+
+This is the behaviour Wordmove has in order to programmatically choose the `--path` flag to pass to `wp` command:
+
+1. If you have a `wp-cli.yml` aside of `movefile.yml` and if `wp-cli.yml` has a `path` key configured, Wordmove will read and use it
+2. Else if you have a `wp-cli.yml` somewhere else, but still reachable by WP-CLI's internal searching logic, and it has a `path` key defined, then Wordmove will read and use it.
+3. If none of the above, then Wordmove will use its own `wordpress_path` config as `--path` for WP-CLI.
 
 ### Per environment options: local
 
