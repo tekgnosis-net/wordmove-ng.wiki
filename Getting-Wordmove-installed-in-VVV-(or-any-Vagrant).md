@@ -4,6 +4,10 @@ ___
 **As reported in https://github.com/welaika/wordmove/issues/598, the following documentation is outdated.**
 
 Anyone is welcome to update it and remove this warning accordingly.
+
+## NOTE
+
+You can find wordmove utility provisioner at https://github.com/welaika/vvv-wordmove
 ___
 
 ## Varying Vagrant Vagrants
