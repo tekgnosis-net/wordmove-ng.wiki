@@ -337,6 +337,8 @@ Please note that having `password` as mandatory key, makes this configuration se
 
 > @note `wordpress_absolute_path` should be used together with wordpress_path when using FTP, based on your hosting configuration.
 
+> @note additional connection flags (es. 'set ssl:verify-certificate false' or debug switch) can be specified in lftp configuration files 
+
 > @since 3.2.0 introduced `sftp` scheme and `port` configuration
 
 ***
