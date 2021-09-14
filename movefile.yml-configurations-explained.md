@@ -405,14 +405,14 @@ production:
       themes: false
       languages: false
       uploads: false
-      mu-plugins: false
+      mu_plugins: false
     pull:
       db: false
       plugins: false
       themes: false
       languages: false
       uploads: false
-      mu-plugins: false
+      mu_plugins: false
 ```
 
 > Entire `forbid` section in optional
