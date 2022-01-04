@@ -82,6 +82,8 @@ Guess what? My `wordpress_path` will end to be "/Users/fuzzy/dev/project_name".
 
 Easy and convenient, isn't it? Read more about ERB [here](https://puppet.com/docs/puppet/5.3/lang_template_erb.html) and more about `ENV` [here](http://ruby-doc.org/core-2.4.2/ENV.html)
 
+> Read more about environment variables and how to conveniently set them within the `.env` at https://github.com/welaika/wordmove/wiki/Environment-variables
+
 ### Using local variables with interpolations
 
 You can declare and assign values to arbitrary variables anywhere. In the following example we declare the `prod_wp_path` at the very beginning of `production` section in `movefile.yml` in order to use it both in `production.wordpress_path` and `hooks.pull.after.remote` command. Notice that in order to use `wp core version` command we have to move inside the WordPress root before; this way we DRY up our config.
