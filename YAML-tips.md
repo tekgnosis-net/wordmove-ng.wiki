@@ -119,3 +119,42 @@ production:
         remote:
           - 'cd <%= prod_wp_path %> && wp core version'
 ```
+
+### Conditionally composing `movefile.yml`
+
+Using a mixture of the above reported tips it's possible to programmatically enable/disable specific sections of your `movefile.yml`. E.g.:
+
+```yml
+  hooks:
+    pull:
+      after:
+        <% if ENV.fetch('FOO', nil) %>
+        - where: remote
+          command: 'echo "Conditionally run me"'
+          raise: true
+        <% end %>
+        - where: local
+          command: 'echo "Always run me"'
+          raise false
+```
+
+> In ruby `ENV.fetch('FOO', nil)` means: fetch and return the FOO variable value, fallback to `nil` if it's not set. `ENV.fetch('FOO', false)` would have been the same
+
+Obviously you can also check against specific values, not just their precence:
+
+```yml
+  hooks:
+    pull:
+      after:
+        <% if ENV.fetch('BAR', false) == 'project_1' %>
+        - where: remote
+          command: 'find -type f -exec chmod 644 {} +'
+          raise: true
+        <% elsif ENV.fetch('BAR', false) == 'project_2' %>
+        - where: remote
+          command: 'php bin/my_script.php'
+          raise: true
+        <% end %>
+```
+
+> NOTE: `hooks` section has been used in the examples, but you can use this approach wherever you need.
