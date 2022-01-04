@@ -5,13 +5,15 @@
   - [Doctor](#doctor)
   - [First level keys: the environments](#first-level-keys-the-environments)
   - [Global options](#global-options)
+    - [Note about the `--path` flag](#note-about-the---path-flag)
   - [Per environment options: local](#per-environment-options-local)
     - [vhost](#vhost)
     - [wordpress_path](#wordpress_path)
+    - [paths](#paths)
     - [database](#database)
   - [Per environment options: remotes](#per-environment-options-remotes)
     - [exclude](#exclude)
-    - [paths](#paths)
+    - [paths](#paths-1)
     - [ssh/ftp](#sshftp)
       - [ssh](#ssh)
       - [ftp](#ftp)
@@ -145,6 +147,27 @@ Is simply the **absolute** path of you installation. With or without heading sla
 
 ____
 
+#### paths
+
+```yaml
+paths:
+  wp_content: "wp-content-custom"
+  wp_config: "wp-config-custom.php"
+  uploads: "wp-content-custom/uploads"
+  plugins: "wp-content-custom/plugins"
+  mu_plugins: "wp-content-custom/plugins"
+  themes: "wp-content-custom/themes"
+  languages: "wp-content-custom/languages"
+```
+
+> optional
+
+With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be configured in `movefile.yml` for both local and remote environments; for example, staging and production.
+
+Paths configured in `local` section will tell wordmove where to find and to put files in your local environment.
+
+____
+
 #### database
 
 ```yaml
@@ -251,7 +274,7 @@ paths:
 
 > optional
 
-With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be configured in `movefile.yml` for both local and external environments; for example, staging and production.
+With this option you can customize Wordpress internal paths if you put/name them in non standard ways. This must be configured in `movefile.yml` for both local and remote environments; for example, staging and production.
 
 ____
 
@@ -337,7 +360,7 @@ Please note that having `password` as mandatory key, makes this configuration se
 
 > @note `wordpress_absolute_path` should be used together with wordpress_path when using FTP, based on your hosting configuration.
 
-> @note additional connection flags (es. 'set ssl:verify-certificate false' or debug switch) can be specified in lftp configuration files 
+> @note additional connection flags (es. 'set ssl:verify-certificate false' or debug switch) can be specified in lftp configuration files
 
 > @since 3.2.0 introduced `sftp` scheme and `port` configuration
 
