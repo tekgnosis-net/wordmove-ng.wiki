@@ -5,24 +5,27 @@
 Since Wordmove 2.2.0, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
 ```yaml
-default: &default # Default environment anchor for future reference
-  vhost: "http://example.com"
-  wordpress_path: "/var/www/your_site"
-  paths: &paths # Paths anchor
-    wp_content: "../app"
-    plugins: "../app/plugins"
-    mu_plugins: "../app/mu-plugins"
-    uploads: "../app/uploads"
-    languages: "../app/languages"
-    themes: "../app/themes"
-  database: &db # Database anchor
-    host: localhost
-    user: username
-    password: password
-    name: database
-  ssh: &ssh # SSH anchor
-    host: server
-    user: foo
+global:
+  sql_adapter: 'wpcli'
+
+  default: &default # Default environment anchor for future reference
+    vhost: "http://example.com"
+    wordpress_path: "/var/www/your_site"
+    paths: &paths # Paths anchor
+      wp_content: "../app"
+      plugins: "../app/plugins"
+      mu_plugins: "../app/mu-plugins"
+      uploads: "../app/uploads"
+      languages: "../app/languages"
+      themes: "../app/themes"
+    database: &db # Database anchor
+      host: localhost
+      user: username
+      password: password
+      name: database
+    ssh: &ssh # SSH anchor
+      host: server
+      user: foo
 
 staging:
   <<: *default # Reference to the default environment hash, will be merged with sub keys
@@ -42,6 +45,9 @@ production:
     user: bar
     name: db_production
 ```
+
+> NOTE: the `default` key is nested under the `global` because keeping it at first level would make `doctor` command - and potentially some Wordmove's features - to error.
+> This would happen because every first level key is considered an environment by Wordmove; `global` is the only right place where to put extra things keeping the `doctor` green.
 
 ## Code interpolation
 
