@@ -144,6 +144,13 @@ local:
 
 Is simply the **absolute** path of you installation. With or without heading slash should work the same.
 
+An aknowledged limitation is that wordmove **doesn't correctly manage spaces in this path**; shuold happens you have a space here, you have to manually escape, e.g.:
+
+```yaml
+local:
+  wordpress_path: "/User/user/Local\ Sites/mysite"
+```
+
 ____
 
 #### paths
