@@ -123,14 +123,13 @@ local:
 
 > mandatory
 
-`vhost` is the url you use to get to your site. If you work using `wp server` - as I wish - the vhost will be the one in the above snippet. Keep in mind that if you install wordpress in subdirectories, the subdirectory should be part of the vhost. Possibly you should also configure accordingly the `wp-config.php` file
+`vhost` is the url you use to get to your site. Keep in mind that if you install wordpress in subdirectories, the subdirectory should be part of the vhost. Most of the time - if not always - this should match
 
-```php
-define( 'WP_HOME', 'http://myproject.local' );
-define( 'WP_SITEURL', 'http://myproject.local/wp' );
+```bash
+wp option get home
 ```
 
-but it's up to you knowing how to configure your WP ;)
+Please note that you could **omit the trailing slash** unless you're sure about a different neeed.
 
 ____
 
