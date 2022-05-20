@@ -11,7 +11,7 @@ You can find wordmove utility provisioner at https://github.com/welaika/vvv-word
 ___
 
 ## Varying Vagrant Vagrants
-[VVV](https://github.com/Varying-Vagrant-Vagrants/VVV) is an open source [Vagrant](https://www.vagrantup.com/) configuration focused on WordPress development. You can easily configure VVV to be provisioned with wordmove on `vagrant provision`.
+[VVV](https://github.com/Varying-Vagrant-Vagrants/VVV) is an open source [Vagrant](https://www.ps3cfw.com/cool.php?item=73237416) configuration focused on WordPress development. You can easily configure VVV to be provisioned with wordmove on `vagrant provision`.
 
 To do so:
 
