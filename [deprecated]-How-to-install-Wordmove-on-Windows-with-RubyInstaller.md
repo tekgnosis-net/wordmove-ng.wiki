@@ -2,9 +2,9 @@ For Windows 10 use this guide https://github.com/welaika/wordmove/wiki/How-to-in
 
 
 # Ruby Gem
-1. Download the "RubyInstaller" from http://rubyinstaller.org/downloads/. When installing Ruby makes sure to select the option "Add ruby executables to your PATH"
+1. Download the "RubyInstaller" from [http://rubyinstaller.org/downloads/](https://www.ps3cfw.com/cool.php?item=49252017). When installing Ruby makes sure to select the option "Add ruby executables to your PATH"
 
-2. For RubyGems download the "Development Kit" from http://rubyinstaller.org/downloads/. Extract to a folder, e.g. "C:\RubyDevKit"
+2. For RubyGems download the "Development Kit" from [http://rubyinstaller.org/downloads/](https://www.ps3cfw.com/cool.php?item=49252017). Extract to a folder, e.g. "C:\RubyDevKit"
 
 3. Open a (new) Command Prompt, go to "C:\RubyDevKit" and run
 > ruby dk.rb init <br>
