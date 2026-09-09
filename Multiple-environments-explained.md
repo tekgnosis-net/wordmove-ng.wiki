@@ -1,10 +1,10 @@
-`Wordmove` assumes one of the environments will always be your development env. So:
+wordmove-ng assumes one of the environments will always be your development env. So:
 
-**Never** modify `Movefile`'s first section name (`local`)
+**Never** rename the `local` section
 
 ```yaml
 local:
-  vhost: "http://site.dev"
+  vhost: "http://site.test"
   wordpress_path: "/Users/me/Sites/site-local"
 
   database:
@@ -16,18 +16,18 @@ local:
 
 That is your local dev env and the `local` node is mandatory. Full stop.
 
-Other nodes on the same level will declare remotes. Here we have 2 remotes declared: `test`and `live`
+Other nodes on the same level declare remotes. Here we have 2 remotes declared: `test` and `live`
 
 ```yaml
 local:
-  vhost: "http://site.dev"
+  vhost: "http://site.test"
   wordpress_path: "/Users/me/Sites/site-local"
 
   database:
     ...
 
 test:
-  vhost: "http://site.net"
+  vhost: "http://test.site.net"
   wordpress_path: "/dev/www/"
 
   database:
@@ -53,28 +53,28 @@ live:
     ...
 ```
 
-Note that they have same indentation level as `local`
+Note that they have the same indentation level as `local`.
 
-When you pull/push you can specify a remote w/ `-e` flag if you have multiple remotes.
+When you pull/push you specify a remote with the `-e` flag if you have multiple remotes. With a single remote it is used by default and `-e` can be omitted.
 
-If you have just one remote it will be used by default, so you can omit `-e` flag.
+When you `pull`, the destination is always `local`; tell wordmove-ng the environment **from** where it should take the bits with `-e`:
 
-When you `pull`, the destination will always be `local`; tell Wordmove the environment **from** where it should take the bits w/ `-e`. E.g.:
+    wordmove-ng pull -t -e live
 
-    wordmove pull -t -e live
+syncs from `live` to `local`.
 
-will sync from `live` to `local`
+When you `push`, the destination is always the requested remote:
 
-When you `push`, the destination will always be the requested remote; tell Wordmove the required destination environment w/ `-e`. E.g.:
+    wordmove-ng push -t -e test
 
-    wordmove push -t -e test
-
-will sync from `local` to `test`.
+syncs from `local` to `test`.
 
 #### Note about push/pull db
 
-When you pull a DB `Wordmove` will dump a copy of your local DB before overwrite it. It will be in `wp-content/local-backup-TIMESTAMP.sql`
+When you pull a DB, wordmove-ng dumps a copy of your local DB before overwriting it: `wp-content/local-backup-TIMESTAMP.sql.gz`.
 
-When you push the DB to a remote `Wordmove` will save a dump of the remote's DB the same way, naming it w/ the remote's name: `wp-content/live-backup-TIMESTAMP.sql` and `wp-content/test-backup-TIMESTAMP.sql`
+When you push the DB to a remote, wordmove-ng saves a dump of the remote's DB the same way, named after the remote: `wp-content/live-backup-TIMESTAMP.sql.gz`, `wp-content/test-backup-TIMESTAMP.sql.gz`.
 
-Thanks to **@charmcat** who shared her troubleshoot with us and suggested to write down this page :+1: 
+Avoid vhosts or paths where one environment's value is a prefix of another's (`http://site.net` and `http://site.net.staging`): the search-replace of the shorter one would rewrite the longer one too. `doctor` reports this.
+
+Thanks to **@charmcat** who shared her troubleshooting with us and suggested writing this page :+1:

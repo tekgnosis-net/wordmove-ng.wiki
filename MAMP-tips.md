@@ -35,4 +35,4 @@ $ echo 'export PATH=/Applications/MAMP/bin/php/${PHP_VERSION}/bin:$PATH' >> ~/.b
 $ echo 'source $HOME/.bashrc' >> ~/.bash_profile
 ```
 
-* close and reopen your terminal and try to invoke command `mysqldump`. If it responds correctly then also Wordmove should be able to use it correctly
+* close and reopen your terminal and try to invoke command `mysqldump`. If it responds correctly then also wordmove-ng should be able to use it correctly. `wordmove-ng doctor` checks the same thing.

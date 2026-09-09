@@ -1,4 +1,4 @@
-You may need to push/pull only specific plugins, but wordmove `-p` flag considers all the `plugins` folder.
+You may need to push/pull only specific plugins, but the wordmove-ng `-p` flag considers all the `plugins` folder.
 
 It's true that you could `exclude` all the other plugins, but the list could change from time to time.
 

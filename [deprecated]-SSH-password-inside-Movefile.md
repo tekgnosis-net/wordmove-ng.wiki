@@ -1,1 +1,0 @@
-If you want to specify SSH password on the Movefile, please take a look at the various gotchas of the underlying [`photocopier` gem](https://github.com/welaika/photocopier#password-gotchas).

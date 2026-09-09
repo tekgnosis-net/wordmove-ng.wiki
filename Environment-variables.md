@@ -1,6 +1,6 @@
 ## Environment Variables
 
-Wordmove allows the use of environment variables in your movefiles.
+wordmove-ng allows the use of environment variables in your movefiles.
 This is useful in order to protect sensitive variables and credentials, as well as make it easy to share movefiles between your team.
 
 Environment variables are written using the **ERB tags** syntax:
@@ -21,16 +21,16 @@ set --export --global PROD_DB_USER "username"; set --export --global PROD_DB_PAS
 ```
 #### Using a `.env` file:
 
-Wordmove supports the [dotenv](https://github.com/bkeepers/dotenv) module.
+wordmove-ng supports the [dotenv](https://github.com/bkeepers/dotenv) module.
 
 Simply create a `.env` file next to your movefile structured as follows:
 ```bash
 PROD_DB_USER="username"
 PROD_DB_PASS="password"
 ```
-Wordmove will take care of loading the file  and making the environment variables ready to be used in your configuration file.
+wordmove-ng will take care of loading the file  and making the environment variables ready to be used in your configuration file.
 
-You may also use `.env.{environmentname}`, but this is discouraged.
+You may also use `.env.{environmentname}` (e.g. `.env.production`), loaded when that environment is selected with `-e`.
 
 ### Use them in your `movefile.yml`
 Using the ERB syntax described above, write your movefile as follows:

@@ -2,12 +2,10 @@
 
 ## Aliases
 
-Since Wordmove 2.2.0, you can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
+You can take advantage of some YAML features such as aliases to avoid some config blocks duplication. See the example above:
 
 ```yaml
 global:
-  sql_adapter: 'wpcli'
-
   default: &default # Default environment anchor for future reference
     vhost: "http://example.com"
     wordpress_path: "/var/www/your_site"
@@ -46,14 +44,13 @@ production:
     name: db_production
 ```
 
-> NOTE: the `default` key is nested under the `global` because keeping it at first level would make `doctor` command - and potentially some Wordmove's features - to error.
-> This would happen because every first level key is considered an environment by Wordmove; `global` is the only right place where to put extra things keeping the `doctor` green.
+> NOTE: the `default` key is nested under `global` because every other first level key is considered an environment; `global` is the only place where extra things keep the `doctor` green.
 
 ## Code interpolation
 
 `movefile.yml` is a YAML file, but it is parsed as an ERB template before being crunched and transformed into an object. This means that you can add dynamic and programmatic behaviors to your config. The language beneath is Ruby, but there are some scenarios where Ruby could be transparent or very easy to use at least.
 
-I'm leaving as example one of the conventions we use in weLaika, in order to easily move a project between different developers.
+I'm leaving as example one of the conventions weLaika used, in order to easily move a project between different developers.
 
 Everyone in our team has an export in his own shell config:
 
@@ -72,9 +69,6 @@ if I still remember 😉
 Now take a look to our `movefile.yml`:
 
 ```yml
-global:
-  sql_adapter: "wpcli"
-
 local:
   vhost: "http://localhost:8080"
   wordpress_path: "<%= ENV['WORDPRESS_WORKS_PATH'] %>/project_name"
@@ -88,16 +82,13 @@ Guess what? My `wordpress_path` will end to be "/Users/fuzzy/dev/project_name".
 
 Easy and convenient, isn't it? Read more about ERB [here](https://puppet.com/docs/puppet/5.3/lang_template_erb.html) and more about `ENV` [here](http://ruby-doc.org/core-2.4.2/ENV.html)
 
-> Read more about environment variables and how to conveniently set them within the `.env` at https://github.com/welaika/wordmove/wiki/Environment-variables
+> Read more about environment variables and how to conveniently set them within the `.env` at https://github.com/tekgnosis-net/wordmove-ng/wiki/Environment-variables
 
 ### Using local variables with interpolations
 
 You can declare and assign values to arbitrary variables anywhere. In the following example we declare the `prod_wp_path` at the very beginning of `production` section in `movefile.yml` in order to use it both in `production.wordpress_path` and `hooks.pull.after.remote` command. Notice that in order to use `wp core version` command we have to move inside the WordPress root before; this way we DRY up our config.
 
 ```yml
-global:
-  sql_adapter: 'wpcli'
-
 local:
   vhost: "http://localhost:8080"
   wordpress_path: "<%= ENV['WORDPRESS_WORKS_PATH'] %>/sshwordmove" # use an absolute path here
@@ -122,8 +113,8 @@ production:
   hooks:
     pull:
       after:
-        remote:
-          - 'cd <%= prod_wp_path %> && wp core version'
+        - command: 'cd <%= prod_wp_path %> && wp core version'
+          where: remote
 ```
 
 ### Conditionally composing `movefile.yml`
@@ -141,7 +132,7 @@ Using a mixture of the above reported tips it's possible to programmatically ena
         <% end %>
         - where: local
           command: 'echo "Always run me"'
-          raise false
+          raise: false
 ```
 
 > In ruby `ENV.fetch('FOO', nil)` means: fetch and return the FOO variable value, fallback to `nil` if it's not set. `ENV.fetch('FOO', false)` would have been the same
